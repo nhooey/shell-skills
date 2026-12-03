@@ -1,0 +1,1762 @@
+{
+  "op_version": "2.43.0",
+  "global_flags": {
+    "--account": {
+      "short": null,
+      "takes_value": true
+    },
+    "--cache": {
+      "short": null,
+      "takes_value": false
+    },
+    "--config": {
+      "short": null,
+      "takes_value": true
+    },
+    "--debug": {
+      "short": null,
+      "takes_value": false
+    },
+    "--encoding": {
+      "short": null,
+      "takes_value": true
+    },
+    "--format": {
+      "short": null,
+      "takes_value": true
+    },
+    "--help": {
+      "short": "-h",
+      "takes_value": false
+    },
+    "--iso-timestamps": {
+      "short": null,
+      "takes_value": false
+    },
+    "--no-color": {
+      "short": null,
+      "takes_value": false
+    },
+    "--session": {
+      "short": null,
+      "takes_value": true
+    },
+    "--version": {
+      "short": "-v",
+      "takes_value": false
+    }
+  },
+  "commands": {
+    "account": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "add": {
+          "flags": {
+            "--address": {
+              "short": null,
+              "takes_value": true
+            },
+            "--email": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--raw": {
+              "short": null,
+              "takes_value": false
+            },
+            "--shorthand": {
+              "short": null,
+              "takes_value": true
+            },
+            "--signin": {
+              "short": null,
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "forget": {
+          "flags": {
+            "--all": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "get": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "list": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        }
+      }
+    },
+    "completion": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {}
+    },
+    "connect": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "group": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "grant": {
+              "flags": {
+                "--all-servers": {
+                  "short": null,
+                  "takes_value": false
+                },
+                "--group": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--server": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "revoke": {
+              "flags": {
+                "--all-servers": {
+                  "short": null,
+                  "takes_value": false
+                },
+                "--group": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--server": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            }
+          }
+        },
+        "server": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "create": {
+              "flags": {
+                "--force": {
+                  "short": "-f",
+                  "takes_value": false
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--vaults": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "delete": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            },
+            "edit": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--name": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "get": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            },
+            "list": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            }
+          }
+        },
+        "token": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "create": {
+              "flags": {
+                "--expires-in": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--server": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--vault": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "delete": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--server": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "edit": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--name": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--server": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "list": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--server": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            }
+          }
+        },
+        "vault": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "grant": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--server": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--vault": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "revoke": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--server": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--vault": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            }
+          }
+        }
+      }
+    },
+    "document": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "create": {
+          "flags": {
+            "--file-name": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--tags": {
+              "short": null,
+              "takes_value": true
+            },
+            "--title": {
+              "short": null,
+              "takes_value": true
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "delete": {
+          "flags": {
+            "--archive": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "edit": {
+          "flags": {
+            "--file-name": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--tags": {
+              "short": null,
+              "takes_value": true
+            },
+            "--title": {
+              "short": null,
+              "takes_value": true
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "get": {
+          "flags": {
+            "--file-mode": {
+              "short": null,
+              "takes_value": true
+            },
+            "--force": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--include-archive": {
+              "short": null,
+              "takes_value": false
+            },
+            "--out-file": {
+              "short": "-o",
+              "takes_value": true
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "list": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--include-archive": {
+              "short": null,
+              "takes_value": false
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        }
+      }
+    },
+    "environment": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "create": {
+          "flags": {
+            "--format": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "delete": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "edit": {
+          "flags": {
+            "--format": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--name": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "get": {
+          "flags": {
+            "--format": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "list": {
+          "flags": {
+            "--format": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "secret": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "create": {
+              "flags": {
+                "--concealed": {
+                  "short": null,
+                  "takes_value": false
+                },
+                "--environment": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--format": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--reveal": {
+                  "short": null,
+                  "takes_value": false
+                },
+                "--value": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "delete": {
+              "flags": {
+                "--environment": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            },
+            "edit": {
+              "flags": {
+                "--concealed": {
+                  "short": null,
+                  "takes_value": false
+                },
+                "--environment": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--format": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--name": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--reveal": {
+                  "short": null,
+                  "takes_value": false
+                },
+                "--value": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "get": {
+              "flags": {
+                "--environment": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--format": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--reveal": {
+                  "short": null,
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            },
+            "list": {
+              "flags": {
+                "--format": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--reveal": {
+                  "short": null,
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            }
+          }
+        }
+      }
+    },
+    "events-api": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "create": {
+          "flags": {
+            "--expires-in": {
+              "short": null,
+              "takes_value": true
+            },
+            "--features": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        }
+      }
+    },
+    "group": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "create": {
+          "flags": {
+            "--description": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "delete": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "edit": {
+          "flags": {
+            "--description": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--name": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "get": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "list": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--user": {
+              "short": null,
+              "takes_value": true
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "user": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "grant": {
+              "flags": {
+                "--group": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--role": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--user": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "list": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            },
+            "revoke": {
+              "flags": {
+                "--group": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--user": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            }
+          }
+        }
+      }
+    },
+    "inject": {
+      "flags": {
+        "--file-mode": {
+          "short": null,
+          "takes_value": true
+        },
+        "--force": {
+          "short": "-f",
+          "takes_value": false
+        },
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        },
+        "--in-file": {
+          "short": "-i",
+          "takes_value": true
+        },
+        "--no-warning": {
+          "short": null,
+          "takes_value": false
+        },
+        "--out-file": {
+          "short": "-o",
+          "takes_value": true
+        },
+        "--strict": {
+          "short": null,
+          "takes_value": false
+        }
+      },
+      "commands": {}
+    },
+    "item": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "create": {
+          "flags": {
+            "--category": {
+              "short": null,
+              "takes_value": true
+            },
+            "--dry-run": {
+              "short": null,
+              "takes_value": false
+            },
+            "--favorite": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--reveal": {
+              "short": null,
+              "takes_value": false
+            },
+            "--ssh-generate-key": {
+              "short": null,
+              "takes_value": false
+            },
+            "--tags": {
+              "short": null,
+              "takes_value": true
+            },
+            "--template": {
+              "short": null,
+              "takes_value": true
+            },
+            "--title": {
+              "short": null,
+              "takes_value": true
+            },
+            "--url": {
+              "short": null,
+              "takes_value": true
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "delete": {
+          "flags": {
+            "--archive": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "edit": {
+          "flags": {
+            "--dry-run": {
+              "short": null,
+              "takes_value": false
+            },
+            "--favorite": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--reveal": {
+              "short": null,
+              "takes_value": false
+            },
+            "--tags": {
+              "short": null,
+              "takes_value": true
+            },
+            "--template": {
+              "short": null,
+              "takes_value": true
+            },
+            "--title": {
+              "short": null,
+              "takes_value": true
+            },
+            "--url": {
+              "short": null,
+              "takes_value": true
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "get": {
+          "flags": {
+            "--fields": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--include-archive": {
+              "short": null,
+              "takes_value": false
+            },
+            "--otp": {
+              "short": null,
+              "takes_value": false
+            },
+            "--reveal": {
+              "short": null,
+              "takes_value": false
+            },
+            "--share-link": {
+              "short": null,
+              "takes_value": false
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "list": {
+          "flags": {
+            "--categories": {
+              "short": null,
+              "takes_value": true
+            },
+            "--favorite": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--include-archive": {
+              "short": null,
+              "takes_value": false
+            },
+            "--long": {
+              "short": null,
+              "takes_value": false
+            },
+            "--tags": {
+              "short": null,
+              "takes_value": true
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "move": {
+          "flags": {
+            "--current-vault": {
+              "short": null,
+              "takes_value": true
+            },
+            "--destination-vault": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--reveal": {
+              "short": null,
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "share": {
+          "flags": {
+            "--emails": {
+              "short": null,
+              "takes_value": true
+            },
+            "--expires-in": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            },
+            "--view-once": {
+              "short": null,
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "template": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "get": {
+              "flags": {
+                "--file-mode": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--force": {
+                  "short": "-f",
+                  "takes_value": false
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--out-file": {
+                  "short": "-o",
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "list": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            }
+          }
+        }
+      }
+    },
+    "plugin": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "clear": {
+          "flags": {
+            "--all": {
+              "short": null,
+              "takes_value": false
+            },
+            "--force": {
+              "short": "-f",
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "credential": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "import": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            }
+          }
+        },
+        "init": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "inspect": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "list": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "run": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        }
+      }
+    },
+    "provisioning": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "google": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "sync": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--integration": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            }
+          }
+        }
+      }
+    },
+    "read": {
+      "flags": {
+        "--file-mode": {
+          "short": null,
+          "takes_value": true
+        },
+        "--force": {
+          "short": "-f",
+          "takes_value": false
+        },
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        },
+        "--no-newline": {
+          "short": "-n",
+          "takes_value": false
+        },
+        "--out-file": {
+          "short": "-o",
+          "takes_value": true
+        }
+      },
+      "commands": {}
+    },
+    "run": {
+      "flags": {
+        "--env-file": {
+          "short": null,
+          "takes_value": true
+        },
+        "--environment": {
+          "short": null,
+          "takes_value": true
+        },
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        },
+        "--no-masking": {
+          "short": null,
+          "takes_value": false
+        }
+      },
+      "commands": {}
+    },
+    "signin": {
+      "flags": {
+        "--force": {
+          "short": "-f",
+          "takes_value": false
+        },
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        },
+        "--raw": {
+          "short": null,
+          "takes_value": false
+        }
+      },
+      "commands": {}
+    },
+    "signout": {
+      "flags": {
+        "--all": {
+          "short": null,
+          "takes_value": false
+        },
+        "--forget": {
+          "short": null,
+          "takes_value": false
+        },
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {}
+    },
+    "update": {
+      "flags": {
+        "--channel": {
+          "short": null,
+          "takes_value": true
+        },
+        "--directory": {
+          "short": null,
+          "takes_value": true
+        },
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {}
+    },
+    "user": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "confirm": {
+          "flags": {
+            "--all": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "delete": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "edit": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--name": {
+              "short": null,
+              "takes_value": true
+            },
+            "--travel-mode": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "get": {
+          "flags": {
+            "--fingerprint": {
+              "short": null,
+              "takes_value": false
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--me": {
+              "short": null,
+              "takes_value": false
+            },
+            "--public-key": {
+              "short": null,
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "list": {
+          "flags": {
+            "--group": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--vault": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "provision": {
+          "flags": {
+            "--email": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--language": {
+              "short": null,
+              "takes_value": true
+            },
+            "--name": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "reactivate": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "recovery": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "begin": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            }
+          }
+        },
+        "suspend": {
+          "flags": {
+            "--deauthorize-devices-after": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        }
+      }
+    },
+    "vault": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {
+        "create": {
+          "flags": {
+            "--allow-admins-to-manage": {
+              "short": null,
+              "takes_value": true
+            },
+            "--description": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--icon": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "delete": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "edit": {
+          "flags": {
+            "--description": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--icon": {
+              "short": null,
+              "takes_value": true
+            },
+            "--name": {
+              "short": null,
+              "takes_value": true
+            },
+            "--travel-mode": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "get": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {}
+        },
+        "group": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "grant": {
+              "flags": {
+                "--group": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--no-input": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--permissions": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--vault": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "list": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            },
+            "revoke": {
+              "flags": {
+                "--group": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--no-input": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--permissions": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--vault": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            }
+          }
+        },
+        "list": {
+          "flags": {
+            "--group": {
+              "short": null,
+              "takes_value": true
+            },
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            },
+            "--permission": {
+              "short": null,
+              "takes_value": true
+            },
+            "--user": {
+              "short": null,
+              "takes_value": true
+            }
+          },
+          "commands": {}
+        },
+        "user": {
+          "flags": {
+            "--help": {
+              "short": "-h",
+              "takes_value": false
+            }
+          },
+          "commands": {
+            "grant": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--no-input": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--permissions": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--user": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--vault": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            },
+            "list": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                }
+              },
+              "commands": {}
+            },
+            "revoke": {
+              "flags": {
+                "--help": {
+                  "short": "-h",
+                  "takes_value": false
+                },
+                "--no-input": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--permissions": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--user": {
+                  "short": null,
+                  "takes_value": true
+                },
+                "--vault": {
+                  "short": null,
+                  "takes_value": true
+                }
+              },
+              "commands": {}
+            }
+          }
+        }
+      }
+    },
+    "whoami": {
+      "flags": {
+        "--help": {
+          "short": "-h",
+          "takes_value": false
+        }
+      },
+      "commands": {}
+    }
+  }
+}

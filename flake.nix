@@ -128,6 +128,12 @@
             '';
           };
           inherit (inputs.nixpkgs-terminal-notifier.legacyPackages.${system}) terminal-notifier;
+          # Cross-platform commands. Building one runs its tests, so each is a
+          # check as well as a package.
+          unixCommands = {
+            secretspec-op = pkgs.callPackage ./commands/secretspec-op/package.nix { };
+            op-parsing-hook = pkgs.callPackage ./commands/op-parsing-hook/package.nix { };
+          };
           # macOS-only commands. Building one runs its tests, so each is a
           # check as well as a package.
           darwinCommands = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
@@ -154,7 +160,7 @@
               };
         in
         {
-          packages = base.packages.${system} // darwinCommands;
+          packages = base.packages.${system} // unixCommands // darwinCommands;
 
           apps = base.apps.${system} // {
             inherit (inputs.skill-authoring-skills.apps.${system}) skill-citations;
@@ -174,6 +180,7 @@
               root = ./.;
             }
             // removeAttrs base.packages.${system} [ "default" ]
+            // unixCommands
             // darwinCommands
             // appleSiliconChecks
             // lib.genAttrs' [ "shell-hygiene" "shell-hygiene-secrets" ] (

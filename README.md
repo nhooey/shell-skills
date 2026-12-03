@@ -99,6 +99,8 @@ Package outputs:
 - `agent-skill-nhooey-shell-hygiene-secrets-through-secretspec`
 - `agent-skill-nhooey-shell-hygiene-commands-as-cli-tools`
 - `agent-skill-nhooey-shell-hygiene-long-options`
+- `secretspec-op` — `op` wrapper that refuses every call unless SecretSpec invokes it through `SECRETSPEC_OPCLI_PATH`
+- `op-parsing-hook` — `PreToolUse` hook that parses Bash commands with `shfmt --to-json` and blocks secret-printing `op` calls against a grammar generated from `op --help`
 
 ## Development
 
