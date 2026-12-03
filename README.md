@@ -11,7 +11,7 @@ narrower command to run instead.
 
 Each skill is a self-contained directory under [`skills/`](skills/) with a
 `SKILL.md` that an agent loads on demand. Skills are built by
-[`agent-skill-flake`](https://github.com/nhooey/agent-skill-flake). Git
+[`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix). Git
 commands have their own skill,
 [`git-hygiene-avoid-sweeping-operations`](https://github.com/nhooey/git-skills/tree/master/skills/git-hygiene-avoid-sweeping-operations)
 in git-skills.
