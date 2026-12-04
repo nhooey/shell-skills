@@ -55,10 +55,8 @@ Where there's no Nix, the tool is still committed and named, and the README's de
 
 !`cat "${CLAUDE_SKILL_DIR}/../shell-hygiene-commands-as-cli-tools.preferences.md" "${CLAUDE_PROJECT_DIR}/.agents/skills/shell-hygiene-commands-as-cli-tools.preferences.md" 2>/dev/null || true`
 
-If your agent doesn't run the line above, read these files yourself if they
-exist: `shell-hygiene-commands-as-cli-tools.preferences.md` next to this skill's folder, then
-`.agents/skills/shell-hygiene-commands-as-cli-tools.preferences.md` in the project. A project's
-file overrides the user's, and the user's overrides this skill's defaults.
+If your agent doesn't run the line above, read these files yourself if they exist: `shell-hygiene-commands-as-cli-tools.preferences.md` next to this skill's folder, then `.agents/skills/shell-hygiene-commands-as-cli-tools.preferences.md` in the project.
+A project's file overrides the user's, and the user's overrides this skill's defaults.
 
 The keys this skill reads, with its own defaults:
 
@@ -69,10 +67,8 @@ The keys this skill reads, with its own defaults:
 
 ## Related skills
 
-When one of these applies and it's in your skill listing, load it
-without asking. If it isn't in your listing, tell the user which skill is
-missing and ask whether to install it from the same collection this skill
-came from; don't apply it from memory.
+When one of these applies and it's in your skill listing, load it without asking.
+If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
 
 - `coding-agent-scratchpad-scripts`: what the scratchpad may hold and how its files are named, one-off checks run inline, edits through the edit tools, and never `source` a generated file.
 - `shell-hygiene-long-options`: a command written into a script, document, skill or commit message, the tool's own options among them, uses each option's long form.
