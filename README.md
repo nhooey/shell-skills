@@ -12,15 +12,17 @@ Git commands have their own skill, [`git-hygiene-avoid-sweeping-operations`](htt
 
 ## Skills
 
-| Skill                                                                                                  | What it does                                                                                                       |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| [`shell-hygiene-target-processes-by-pid`](skills/shell-hygiene-target-processes-by-pid/SKILL.md)       | Signal only the PID you started or confirmed; no `pkill`, `killall`, `pgrep -f \| xargs kill` or port-based kills. |
-| [`shell-hygiene-delete-named-paths`](skills/shell-hygiene-delete-named-paths/SKILL.md)                 | List, then delete the paths you created by name; no globs, unchecked variables or unseen `find -delete`.           |
-| [`shell-hygiene-no-machine-wide-changes`](skills/shell-hygiene-no-machine-wide-changes/SKILL.md)       | Keep changes in the project; ask before `sudo`, global installs and upgrades, pruning, services and dotfiles.      |
-| [`shell-hygiene-symbolic-permission-modes`](skills/shell-hygiene-symbolic-permission-modes/SKILL.md)   | Write permissions as symbolic modes such as `ug+rw`, never octal numbers like `755`, which reset every bit.        |
-| [`shell-hygiene-secrets-through-secretspec`](skills/shell-hygiene-secrets-through-secretspec/SKILL.md) | Read secrets through SecretSpec with a reason, into one command's environment; never into files or the dev shell.  |
-| [`shell-hygiene-commands-as-cli-tools`](skills/shell-hygiene-commands-as-cli-tools/SKILL.md)           | A command run twice becomes a committed tool with commands, options and a dev shell entry; documents name it.      |
-| [`shell-hygiene-long-options`](skills/shell-hygiene-long-options/SKILL.md)                             | Written commands use `--recursive`, not `-r`, where the tool has it; macOS's BSD tools often don't.                |
+[`shell-hygiene`](skills/shell-hygiene/SKILL.md) routes to topic references loaded on demand, plus Claude Code harness notes ([`harness/claude-code.md`](skills/shell-hygiene/harness/claude-code.md)) and optional worked tables ([`model-tiers/standard.md`](skills/shell-hygiene/model-tiers/standard.md)):
+
+| Topic                                                                                         | What it does                                                                                                       |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [`target-processes-by-pid`](skills/shell-hygiene/references/target-processes-by-pid.md)       | Signal only the PID you started or confirmed; no `pkill`, `killall`, `pgrep -f \| xargs kill` or port-based kills. |
+| [`delete-named-paths`](skills/shell-hygiene/references/delete-named-paths.md)                 | List, then delete the paths you created by name; no globs, unchecked variables or unseen `find -delete`.           |
+| [`no-machine-wide-changes`](skills/shell-hygiene/references/no-machine-wide-changes.md)       | Keep changes in the project; ask before `sudo`, global installs and upgrades, pruning, services and dotfiles.      |
+| [`symbolic-permission-modes`](skills/shell-hygiene/references/symbolic-permission-modes.md)   | Write permissions as symbolic modes such as `ug+rw`, never octal numbers like `755`, which reset every bit.        |
+| [`secrets-through-secretspec`](skills/shell-hygiene/references/secrets-through-secretspec.md) | Read secrets through SecretSpec with a reason, into one command's environment; never into files or the dev shell.  |
+| [`commands-as-cli-tools`](skills/shell-hygiene/references/commands-as-cli-tools.md)           | A command run twice becomes a committed tool with commands, options and a dev shell entry; documents name it.      |
+| [`long-options`](skills/shell-hygiene/references/long-options.md)                             | Written commands use `--recursive`, not `-r`, where the tool has it; macOS's BSD tools often don't.                |
 
 ## CC Safety Net rulebooks
 
@@ -66,13 +68,7 @@ nix run github:nhooey/shell-skills#install
 Package outputs:
 
 - `agent-skills-nhooey-shell-all` — the aggregate of every skill (also `default`)
-- `agent-skill-nhooey-shell-hygiene-target-processes-by-pid`
-- `agent-skill-nhooey-shell-hygiene-delete-named-paths`
-- `agent-skill-nhooey-shell-hygiene-no-machine-wide-changes`
-- `agent-skill-nhooey-shell-hygiene-symbolic-permission-modes`
-- `agent-skill-nhooey-shell-hygiene-secrets-through-secretspec`
-- `agent-skill-nhooey-shell-hygiene-commands-as-cli-tools`
-- `agent-skill-nhooey-shell-hygiene-long-options`
+- `agent-skill-nhooey-shell-hygiene`
 
 ## Development
 

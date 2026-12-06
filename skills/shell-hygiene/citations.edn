@@ -2,8 +2,8 @@
 ;; skill-citations tool from nhooey/skill-authoring-skills, in the dev
 ;; shell; `nix flake check` runs verify:
 ;;
-;;   skill-citations lock  skills/shell-hygiene-secrets-through-secretspec
-;;   skill-citations drift skills/shell-hygiene-secrets-through-secretspec --to latest
+;;   skill-citations lock  skills/shell-hygiene
+;;   skill-citations drift skills/shell-hygiene --to latest
 {:source {:repo "cachix/secretspec"
           :tag "v0.21.1"
           :watch ["docs/src/content/docs/concepts/providers.mdx"
