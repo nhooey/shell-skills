@@ -1,5 +1,5 @@
 {
-  description = "shell-hygiene-no-machine-wide-changes: Coding-agent skill — keep changes inside the project; ask before sudo, recursive permission changes, global package upgrades, store or cache pruning and dotfile edits";
+  description = "shell-hygiene: Coding-agent skill for scoped shell commands — literal PIDs, named deletes, project-local changes, symbolic permissions, SecretSpec secret reads, CLI tools, and long options";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -14,7 +14,11 @@
     agent-skills-nix.lib.mkSkillFlake {
       inherit nixpkgs;
       source = import ../../source.nix;
-      skillName = "shell-hygiene-no-machine-wide-changes";
+      skillName = "shell-hygiene";
       src = ./.;
+      extraDirs = [
+        "harness"
+        "model-tiers"
+      ];
     };
 }

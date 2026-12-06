@@ -76,9 +76,14 @@
         skillsDir = ./skills;
         packagePrefix = "agent-skill-";
         # Ship the reference pages a SKILL.md links beside it (examples.md,
-        # commands.md, ...); by default only SKILL.md, references/ and
-        # scripts/ are installed. Lower-case names only, so a skill's
-        # README.md stays in the repo for people instead of being installed.
+        # commands.md, ...), plus harness-specific and optional tier files; by
+        # default only SKILL.md, references/ and scripts/ are installed.
+        # Lower-case names only, so a skill's README.md stays in the repo for
+        # people instead of being installed.
+        extraDirs = [
+          "harness"
+          "model-tiers"
+        ];
         extraFiles = [ "[a-z]*.md" ];
         # Name the aggregate by owner+topic (agent-skills-nhooey-shell-all)
         # rather than the owner-wide `agent-skills-nhooey-all`. The owner-wide
@@ -245,7 +250,7 @@
             # last list, where prettier would indent them into the list; its
             # `verify` then fails.
             settings.formatter.prettier.excludes = [
-              "skills/shell-hygiene-secrets-through-secretspec/SKILL.md"
+              "skills/shell-hygiene/references/secrets-through-secretspec.md"
             ];
             settings.formatter.markdown-sentence-per-line = {
               command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;

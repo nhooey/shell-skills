@@ -1,0 +1,48 @@
+---
+name: shell-hygiene
+description: Load before shell deletes, process signals, chmod, secrets, sudo/global installs, or writing reusable scripts, Makefiles, and CLI recipes.
+tags: [safety, style]
+---
+
+# Shell hygiene
+
+_Act only on the processes, paths, permissions, secrets, and project scope you name._
+
+Load the reference for the operation you are about to run.
+
+## Core invariants
+
+- Signal only confirmed literal PIDs (`ps -p <pid>`), never `pkill`/`killall`/`pgrep | xargs kill`.
+- Delete only named paths after listing, never by glob or unchecked variable.
+- Use symbolic `chmod` modes (`u+x`, `go-w`), never octal numbers.
+- Read secrets through SecretSpec with a reason at point of use; never write them to disk or env files.
+- Keep installs and config project-local; ask before machine-wide changes (`sudo`, `brew`, `npm -g`, `defaults write`, `git config --global`).
+- Turn repeated commands into tested CLI tools; use long options in reusable scripts, docs, and Makefiles.
+
+## Topics
+
+| When you are about to                                                            | Load                                                                                 |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Stop, restart, or signal a process, or free a port                               | [references/target-processes-by-pid.md](references/target-processes-by-pid.md)       |
+| Remove, overwrite, or move files or directories, or clean up after a task        | [references/delete-named-paths.md](references/delete-named-paths.md)                 |
+| Run `sudo`, global installs/upgrades, prunes, service commands, or dotfile edits | [references/no-machine-wide-changes.md](references/no-machine-wide-changes.md)       |
+| Run `chmod`, `install -m`, `mkdir -m`, `umask`, or write/describe a file mode    | [references/symbolic-permission-modes.md](references/symbolic-permission-modes.md)   |
+| Read a secret, edit `secretspec.toml`, or handle a failed `secretspec` read      | [references/secrets-through-secretspec.md](references/secrets-through-secretspec.md) |
+| Write a repeated script/pipeline, or document a multi-step command recipe        | [references/commands-as-cli-tools.md](references/commands-as-cli-tools.md)           |
+| Write a reusable command in a script, Makefile, CI, doc, commit, or reply        | [references/long-options.md](references/long-options.md)                             |
+
+## Harness and optional scaffolding
+
+- Claude Code hooks, Safety Net rulebooks, deny rules, and preferences injection: [harness/claude-code.md](harness/claude-code.md)
+- Optional worked comparison tables and step-by-step guardrails for smaller or earlier-era models: [model-tiers/standard.md](model-tiers/standard.md)
+
+## Related skills
+
+When one of these applies and appears in your skill listing, load it without asking.
+If it is missing, tell the user and ask whether to install it rather than applying it from memory.
+
+- `git-hygiene-and-workflows`: git deletions (`git clean`, `git restore .`, `git reset --hard`).
+- `macos-maintenance`: on macOS, send ad-hoc deletes outside repository code to Trash with `/usr/bin/trash`.
+- `coding-agent-workflows`: scratchpad contents, naming, one-off inline checks, edit-tool rules, and preferences file resolution.
+- `nix-flakes`: dev shell command categories, `help`, sorting, and scripts in their own files.
+- `python-hygiene-functional-style`: pure functional core and thin shell for Python tools.
