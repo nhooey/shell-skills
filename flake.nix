@@ -147,6 +147,9 @@
             onepassword-dialog-watcher = pkgs.callPackage ./commands/onepassword-dialog-watcher/package.nix {
               inherit terminal-notifier;
             };
+            ssh-signing-wait = pkgs.callPackage ./commands/ssh-signing-wait/package.nix {
+              inherit terminal-notifier;
+            };
           };
           # On Apple silicon, every Mach-O executable the watcher runs from
           # the store, itself and terminal-notifier, has an arm64 slice.
