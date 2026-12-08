@@ -1,37 +1,45 @@
-# Secrets through SecretSpec
+# Secrets: Credentinel first, SecretSpec for local secrets
 
-_A secret reaches a command only through SecretSpec, with a reason, in that command's own environment, and goes nowhere else._
+_HTTP/API tokens stay behind Credentinel's network boundary; non-HTTP local secrets reach a command only through SecretSpec, with a reason, in that command's own environment, and go nowhere else._
 
-[SecretSpec](https://secretspec.dev) reads project-declared secrets (`secretspec.toml`) from the user's store (such as 1Password) at execution time and logs each read with its reason to `~/.local/state/secretspec/audit.log`.
+## Credentinel-first boundary
+
+- **HTTP/API tokens route through Credentinel (`credentinel-daemon`).**
+  Agent and CLI HTTP/API credentials (GitHub API, MyNixOS API, and other HTTP bearer or API tokens) route outbound authenticated requests through Credentinel's Unix-socket proxy, which injects credentials strictly at the outbound network boundary so raw tokens never enter an agent's environment, transcript, or files.
+  Do not inject raw HTTP bearer tokens into agent child environments with `secretspec get` or `secretspec run`.
+- **Non-HTTP local secrets stay on SecretSpec.**
+  Local credentials that cannot be injected at an HTTP proxy boundary (such as OpenTofu state passphrases, local encryption keys, and SSH private keys for a throwaway `ssh-agent`) stay on `secretspec.toml` and `secretspec run` / `secretspec get`, read at the moment of use.
+
+[SecretSpec](https://secretspec.dev) reads project-declared local secrets (`secretspec.toml`) from the user's store (such as 1Password) at execution time and logs each read with its reason to `~/.local/state/secretspec/audit.log`.
 Claims about SecretSpec behaviour are pinned to `cachix/secretspec` tag `v0.21.1` (footnoted below); unfootnoted items are local conventions.
 
-## Reading a secret
+## Reading a local secret
 
 ```bash
-# One value, into one process's environment:
-GITHUB_TOKEN="$(secretspec get --reason "deploy: push the release tag" GITHUB_TOKEN)" \
-  ./scripts/release.sh
+# Every local secret the profile declares, for one command:
+secretspec run --reason "tofu: plan infrastructure changes" -- tofu plan
 
-# Every secret the profile declares, for one command:
-secretspec run --reason "evals: run the periodic suite" -- npm run evals
+# One value, into one process's environment:
+TOFU_STATE_PASSPHRASE="$(secretspec get --reason "tofu: decrypt local state" TOFU_STATE_PASSPHRASE)" \
+  ./scripts/verify-state.sh
 
 # A narrower profile, and a manifest outside the current directory:
-secretspec get --file "$root/secretspec.toml" --profile apply \
-  --reason "github-config apply" GITHUB_TOKEN
+secretspec run --file "$root/secretspec.toml" --profile apply \
+  --reason "infra: apply state changes" -- tofu apply
 ```
 
 - **A reason on every read.**
-  SecretSpec refuses an AI agent's read without one (`Accessing secrets requires a reason`),[^require-reason] and records it in the audit log.[^audit-reason] State what the command does and why with no secret values (`"gh pr create in shell-skills"`, not `"need token"`).
+  SecretSpec refuses an AI agent's read without one (`Accessing secrets requires a reason`),[^require-reason] and records it in the audit log.[^audit-reason] State what the command does and why with no secret values (`"tofu plan in infra-state"`, not `"need secret"`).
   Scripts read `SECRETSPEC_REASON` and fall back to a reason naming themselves.
 - **Environment only, at moment of use, never shown.**
-  Pass secrets only as environment variables of the consuming command, never as CLI arguments (`--token "$TOKEN"` leaks to `ps`/history), never in `.env`/config/temp files, never in dev shell hooks/`.envrc`, never in commits/logs/replies, and never save `secretspec export` output (pipe directly into one tool only).
+  Pass local secrets only as environment variables of the consuming command, never as CLI arguments (`--token "$TOKEN"` leaks to `ps`/history), never in `.env`/config/temp files, never in dev shell hooks/`.envrc`, never in commits/logs/replies, and never save `secretspec export` output (pipe directly into one tool only).
   Verify reads by whether the consuming command succeeds, never by `echo`.
 
 ## When a checkout needs `secretspec.toml`
 
-- Nothing, or `gh`/`git` acting as the user: no manifest needed.
-- Secrets read by project scripts at one access level: `secretspec.toml` with a `default` profile.
-- Separate read vs. write access: `secretspec.toml` with one profile per access level.
+- Nothing, or HTTP/API calls (GitHub API, MyNixOS API, or other HTTP bearer/API credentials): no manifest needed; route authenticated HTTP requests through Credentinel (`credentinel-daemon`) instead of injecting raw tokens into the environment.
+- Non-HTTP local secrets read by project scripts at one access level (such as OpenTofu state passphrases or local encryption keys): `secretspec.toml` with a `default` profile.
+- Separate read vs. write access for local secrets: `secretspec.toml` with one profile per access level.
 - GitHub Actions secrets come from repository settings on GitHub, not local SecretSpec.
 
 ## User-global provider aliases
@@ -60,17 +68,17 @@ uri = "onepassword://<vault-id>"
 
 ```toml
 [project]
-name = "github-config"
+name = "infra-state"
 revision = "1.0"
 
 [profiles.default]
-GITHUB_TOKEN = { description = "Fine-grained token: Administration and Contents read-only (1Password: GitHub Token (FGPAT): github-config-plan)", required = true, providers = ["onepassword"], ref = { item = "<item-id>", field = "token" } }
+TOFU_STATE_PASSPHRASE = { description = "OpenTofu state passphrase for read-only plans (1Password: OpenTofu State Passphrase: infra-plan)", required = true, providers = ["onepassword"], ref = { item = "<item-id>", field = "password" } }
 
 [profiles.apply]
-GITHUB_TOKEN = { description = "Fine-grained token: Administration read and write (1Password: GitHub Token (FGPAT): github-config-apply)", required = true, providers = ["onepassword-uncached"], ref = { item = "<item-id>", field = "token" } }
+TOFU_STATE_PASSPHRASE = { description = "OpenTofu state passphrase for state-modifying applies (1Password: OpenTofu State Passphrase: infra-apply)", required = true, providers = ["onepassword-uncached"], ref = { item = "<item-id>", field = "password" } }
 ```
 
-- **Least privilege and profile separation:** one scoped fine-grained token per project; `default` for read-only, separate uncached profiles (`onepassword-uncached`) for write access; describe capabilities and include `(1Password: <item title>)` in `description`.
+- **Least privilege and profile separation:** one scoped local credential per project; `default` for read-only, separate uncached profiles (`onepassword-uncached`) for write access; describe capabilities and include `(1Password: <item title>)` in `description`.
 - **Reference by item ID and field label:** use 1Password item IDs so renames do not break the manifest; the alias URI names the vault only;[^uri-vault-only] specify `field` by label (`token`, `private key`) or SecretSpec reads the default value/password field.[^ref-field]
 - **Commit `secretspec.toml`** (it holds only secret names and item IDs, no values or vault IDs).
 - **The user creates every credential:** SecretSpec never creates items via `ref`,[^ref-no-create] and agents never create credentials via `op` or otherwise; the user creates the item in 1Password (e.g. **New Item -> SSH Key -> Generate** or `op item create --category "SSH Key" --ssh-generate-key ed25519`), and the agent looks up its ID with `op item list` (which shows no values).

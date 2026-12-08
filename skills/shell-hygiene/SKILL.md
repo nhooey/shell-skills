@@ -15,21 +15,21 @@ Load the reference for the operation you are about to run.
 - Signal only confirmed literal PIDs (`ps -p <pid>`), never `pkill`/`killall`/`pgrep | xargs kill`.
 - Delete only named paths after listing, never by glob or unchecked variable.
 - Use symbolic `chmod` modes (`u+x`, `go-w`), never octal numbers.
-- Read secrets through SecretSpec with a reason at point of use; never write them to disk or env files.
+- Route HTTP/API tokens through Credentinel (`credentinel-daemon`) so raw tokens never enter the agent's environment; read non-HTTP local secrets through SecretSpec with a reason at point of use, and never write secrets to disk or env files.
 - Keep installs and config project-local; ask before machine-wide changes (`sudo`, `brew`, `npm -g`, `defaults write`, `git config --global`).
 - Turn repeated commands into tested CLI tools; use long options in reusable scripts, docs, and Makefiles.
 
 ## Topics
 
-| When you are about to                                                            | Load                                                                                 |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Stop, restart, or signal a process, or free a port                               | [references/target-processes-by-pid.md](references/target-processes-by-pid.md)       |
-| Remove, overwrite, or move files or directories, or clean up after a task        | [references/delete-named-paths.md](references/delete-named-paths.md)                 |
-| Run `sudo`, global installs/upgrades, prunes, service commands, or dotfile edits | [references/no-machine-wide-changes.md](references/no-machine-wide-changes.md)       |
-| Run `chmod`, `install -m`, `mkdir -m`, `umask`, or write/describe a file mode    | [references/symbolic-permission-modes.md](references/symbolic-permission-modes.md)   |
-| Read a secret, edit `secretspec.toml`, or handle a failed `secretspec` read      | [references/secrets-through-secretspec.md](references/secrets-through-secretspec.md) |
-| Write a repeated script/pipeline, or document a multi-step command recipe        | [references/commands-as-cli-tools.md](references/commands-as-cli-tools.md)           |
-| Write a reusable command in a script, Makefile, CI, doc, commit, or reply        | [references/long-options.md](references/long-options.md)                             |
+| When you are about to                                                                                    | Load                                                                                 |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Stop, restart, or signal a process, or free a port                                                       | [references/target-processes-by-pid.md](references/target-processes-by-pid.md)       |
+| Remove, overwrite, or move files or directories, or clean up after a task                                | [references/delete-named-paths.md](references/delete-named-paths.md)                 |
+| Run `sudo`, global installs/upgrades, prunes, service commands, or dotfile edits                         | [references/no-machine-wide-changes.md](references/no-machine-wide-changes.md)       |
+| Run `chmod`, `install -m`, `mkdir -m`, `umask`, or write/describe a file mode                            | [references/symbolic-permission-modes.md](references/symbolic-permission-modes.md)   |
+| Use an HTTP/API token, read a local secret, edit `secretspec.toml`, or handle a failed `secretspec` read | [references/secrets-through-secretspec.md](references/secrets-through-secretspec.md) |
+| Write a repeated script/pipeline, or document a multi-step command recipe                                | [references/commands-as-cli-tools.md](references/commands-as-cli-tools.md)           |
+| Write a reusable command in a script, Makefile, CI, doc, commit, or reply                                | [references/long-options.md](references/long-options.md)                             |
 
 ## Harness and optional scaffolding
 
