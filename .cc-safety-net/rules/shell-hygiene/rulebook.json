@@ -233,7 +233,7 @@
       "command": "gh",
       "subcommand": "auth",
       "block_args": ["token", "--show-token", "--show-token=true", "-t"],
-      "reason": "Prints the user's GitHub token into the session, as `gh auth token` and `gh auth status --show-token` do. `gh` uses it without printing it; a command that needs a token reads one through SecretSpec: `secretspec get --reason \"…\" GITHUB_TOKEN`.",
+      "reason": "Prints the user's GitHub token into the session, as `gh auth token` and `gh auth status --show-token` do. Route outbound authenticated HTTP/API requests through Credentinel (`credentinel-daemon`) so raw tokens never enter the session.",
       "intent": "use_alternative"
     },
     {
@@ -241,7 +241,7 @@
       "command": "gh",
       "subcommand": "config",
       "block_args": ["oauth_token"],
-      "reason": "Prints the user's GitHub token where `gh` keeps it in its config file. `gh` uses it without printing it; a command that needs a token reads one through SecretSpec: `secretspec get --reason \"…\" GITHUB_TOKEN`.",
+      "reason": "Prints the user's GitHub token where `gh` keeps it in its config file. Route outbound authenticated HTTP/API requests through Credentinel (`credentinel-daemon`) so raw tokens never enter the session.",
       "intent": "use_alternative"
     },
     {
@@ -566,9 +566,23 @@
       "rule": "secretspec-run-op"
     },
     {
+      "command": "secretspec run -- op item list",
+      "expect": "blocked",
+      "rule": "secretspec-run-op"
+    },
+    {
       "command": "nix develop --command secretspec run -- op read op://vault/item/field",
       "expect": "blocked",
       "rule": "secretspec-run-op"
+    },
+    {
+      "command": "nix shell nixpkgs#secretspec --command secretspec run -- op read op://vault/item/field",
+      "expect": "blocked",
+      "rule": "secretspec-run-op"
+    },
+    {
+      "command": "secretspec run --reason \"tofu: plan infrastructure changes\" -- tofu plan",
+      "expect": "allowed"
     },
     {
       "command": "secretspec run --reason \"deploy: push the release tag\" -- git push --tags",

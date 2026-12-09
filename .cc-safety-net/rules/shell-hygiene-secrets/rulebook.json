@@ -184,6 +184,16 @@
       "expect": "blocked",
       "rule": "nix-run-secret-read"
     },
+    {
+      "command": "nix run nixpkgs#_1password-cli -- inject -i t.tpl",
+      "expect": "blocked",
+      "rule": "nix-run-secret-read"
+    },
+    {
+      "command": "nix run nixpkgs#_1password-cli -- item get abc --otp",
+      "expect": "blocked",
+      "rule": "nix-run-secret-read"
+    },
     { "command": "nix run nixpkgs#hello", "expect": "allowed" },
     { "command": "nix run .#rulebook -- test", "expect": "allowed" },
     { "command": "nix develop --command bats tests", "expect": "allowed" },

@@ -14,15 +14,15 @@ Git commands have their own skill, [`git-hygiene-avoid-sweeping-operations`](htt
 
 [`shell-hygiene`](skills/shell-hygiene/SKILL.md) routes to topic references loaded on demand, plus Claude Code harness notes ([`harness/claude-code.md`](skills/shell-hygiene/harness/claude-code.md)) and optional worked tables ([`model-tiers/standard.md`](skills/shell-hygiene/model-tiers/standard.md)):
 
-| Topic                                                                                         | What it does                                                                                                       |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`target-processes-by-pid`](skills/shell-hygiene/references/target-processes-by-pid.md)       | Signal only the PID you started or confirmed; no `pkill`, `killall`, `pgrep -f \| xargs kill` or port-based kills. |
-| [`delete-named-paths`](skills/shell-hygiene/references/delete-named-paths.md)                 | List, then delete the paths you created by name; no globs, unchecked variables or unseen `find -delete`.           |
-| [`no-machine-wide-changes`](skills/shell-hygiene/references/no-machine-wide-changes.md)       | Keep changes in the project; ask before `sudo`, global installs and upgrades, pruning, services and dotfiles.      |
-| [`symbolic-permission-modes`](skills/shell-hygiene/references/symbolic-permission-modes.md)   | Write permissions as symbolic modes such as `ug+rw`, never octal numbers like `755`, which reset every bit.        |
-| [`secrets-through-secretspec`](skills/shell-hygiene/references/secrets-through-secretspec.md) | Read secrets through SecretSpec with a reason, into one command's environment; never into files or the dev shell.  |
-| [`commands-as-cli-tools`](skills/shell-hygiene/references/commands-as-cli-tools.md)           | A command run twice becomes a committed tool with commands, options and a dev shell entry; documents name it.      |
-| [`long-options`](skills/shell-hygiene/references/long-options.md)                             | Written commands use `--recursive`, not `-r`, where the tool has it; macOS's BSD tools often don't.                |
+| Topic                                                                                         | What it does                                                                                                                                                   |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`target-processes-by-pid`](skills/shell-hygiene/references/target-processes-by-pid.md)       | Signal only the PID you started or confirmed; no `pkill`, `killall`, `pgrep -f \| xargs kill` or port-based kills.                                             |
+| [`delete-named-paths`](skills/shell-hygiene/references/delete-named-paths.md)                 | List, then delete the paths you created by name; no globs, unchecked variables or unseen `find -delete`.                                                       |
+| [`no-machine-wide-changes`](skills/shell-hygiene/references/no-machine-wide-changes.md)       | Keep changes in the project; ask before `sudo`, global installs and upgrades, pruning, services and dotfiles.                                                  |
+| [`symbolic-permission-modes`](skills/shell-hygiene/references/symbolic-permission-modes.md)   | Write permissions as symbolic modes such as `ug+rw`, never octal numbers like `755`, which reset every bit.                                                    |
+| [`secrets-through-secretspec`](skills/shell-hygiene/references/secrets-through-secretspec.md) | Route HTTP/API tokens through Credentinel (`credentinel-daemon`); read non-HTTP local secrets through SecretSpec with a reason into one command's environment. |
+| [`commands-as-cli-tools`](skills/shell-hygiene/references/commands-as-cli-tools.md)           | A command run twice becomes a committed tool with commands, options and a dev shell entry; documents name it.                                                  |
+| [`long-options`](skills/shell-hygiene/references/long-options.md)                             | Written commands use `--recursive`, not `-r`, where the tool has it; macOS's BSD tools often don't.                                                            |
 
 ## CC Safety Net rulebooks
 
