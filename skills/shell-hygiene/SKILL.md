@@ -14,6 +14,7 @@ Load the reference for the operation you are about to run.
 
 - Signal only confirmed literal PIDs (`ps -p <pid>`), never `pkill`/`killall`/`pgrep | xargs kill`.
 - Delete only named paths after listing, never by glob or unchecked variable.
+- Scope recursive searches to the project or a named subdirectory, never `/` or `$HOME` (see [references/scoped-search-paths.md](references/scoped-search-paths.md)).
 - Use symbolic `chmod` modes (`u+x`, `go-w`), never octal numbers.
 - Route HTTP/API tokens through Credentinel (`credentinel-daemon`) so raw tokens never enter the agent's environment; read non-HTTP local secrets through SecretSpec with a reason at point of use, and never write secrets to disk or env files.
 - Keep installs and config project-local; ask before machine-wide changes (`sudo`, `brew`, `npm -g`, `defaults write`, `git config --global`).
@@ -25,6 +26,7 @@ Load the reference for the operation you are about to run.
 | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Stop, restart, or signal a process, or free a port                                                       | [references/target-processes-by-pid.md](references/target-processes-by-pid.md)       |
 | Remove, overwrite, or move files or directories, or clean up after a task                                | [references/delete-named-paths.md](references/delete-named-paths.md)                 |
+| Run a recursive search, find, grep, or disk-usage walk                                                   | [references/scoped-search-paths.md](references/scoped-search-paths.md)               |
 | Run `sudo`, global installs/upgrades, prunes, service commands, or dotfile edits                         | [references/no-machine-wide-changes.md](references/no-machine-wide-changes.md)       |
 | Run `chmod`, `install -m`, `mkdir -m`, `umask`, or write/describe a file mode                            | [references/symbolic-permission-modes.md](references/symbolic-permission-modes.md)   |
 | Use an HTTP/API token, read a local secret, edit `secretspec.toml`, or handle a failed `secretspec` read | [references/secrets-through-secretspec.md](references/secrets-through-secretspec.md) |
