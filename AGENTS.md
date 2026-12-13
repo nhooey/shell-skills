@@ -11,6 +11,6 @@ The rulebooks in `.cc-safety-net/rules/` hold the CC Safety Net rules that enfor
 - `nix fmt`: nixfmt over `*.nix`, ruff over `*.py`, prettier over `*.md` and `*.yaml`.
 - `rulebook test --transparent-wrapper nix`: run each CC Safety Net rulebook's `tests` fixtures through the pinned plugin's hook (`tools/rulebook.py`), with `nix` as a transparent wrapper as the checks run them.
   Add a fixture to the rulebook's `tests` for each rule, `block_args` or `any_args` entry you add.
-- `nix flake check`: the treefmt check, a build of every skill package, `skill-citations verify` for each skill with a `citations.lock.json`, `rulebook test`, `rulebook`'s unit tests in `tests/`, and on macOS a build of each command in `commands/`, which runs its tests.
+- `nix flake check`: the treefmt check, a build of every skill package, `skill-citations verify` for each skill with a `citations.lock.json`, `rulebook test`, and `rulebook`'s unit tests in `tests/`.
 - `skill-checks.toml`: read by agent-skills-nix's `skill-description` check.
   The skills in its `trigger-first` list under `[description]` open their description on "Load" and keep it within 500 characters.
