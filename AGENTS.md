@@ -6,7 +6,8 @@ The rulebooks in `.cc-safety-net/rules/` hold the CC Safety Net rules that enfor
 
 ## Build and test
 
-- `nix develop`: enter the dev shell, which installs the dev-shell skills from `skills-devshell/` into `.agents/skills/`; `menu` lists its commands.
+- `nix develop`: enter the dev shell; `menu` lists its commands.
+  Project AI skills are declared in `.agents/skills.yaml` (sync with `nix run github:nhooey/agent-skills-nix#reconcile`).
 - `nix fmt`: nixfmt over `*.nix`, ruff over `*.py`, prettier over `*.md` and `*.yaml`.
 - `rulebook test --transparent-wrapper nix`: run each CC Safety Net rulebook's `tests` fixtures through the pinned plugin's hook (`tools/rulebook.py`), with `nix` as a transparent wrapper as the checks run them.
   Add a fixture to the rulebook's `tests` for each rule, `block_args` or `any_args` entry you add.
