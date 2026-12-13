@@ -20,5 +20,6 @@
         "harness"
         "model-tiers"
       ];
+      extraFiles = [ "[a-z]*.md" ];
     };
 }
