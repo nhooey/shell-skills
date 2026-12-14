@@ -219,29 +219,17 @@
             ];
           };
 
-          # `nix fmt` runs nixfmt over `.nix`, ruff over `.py`, and prettier
-          # over `.md` / `.yaml`;
-          # the module also surfaces a `checks.${system}.treefmt` so `nix flake
-          # check` fails on any unformatted file. prettier's includes are pinned
-          # to markdown and YAML so it leaves the JSON files (the CC Safety Net
-          # rulebook, `citations.lock.json`) as their tools write them — add
-          # formatters here as other tracked file types arrive.
+          # `nix fmt` runs nixfmt over `.nix`, ruff over `.py`, yamlfmt over
+          # `.yaml` / `.yml`, and markdown-sentence-per-line over `.md`; the
+          # module also surfaces a `checks.${system}.treefmt` so `nix flake
+          # check` fails on any unformatted file.
           treefmt = {
             projectRootFile = "flake.nix";
-            programs.nixfmt.enable = true;
-            programs.ruff-format.enable = true;
-            programs.prettier.enable = true;
-            settings.formatter.prettier.includes = [
-              "*.md"
-              "*.yaml"
-              "*.yml"
-            ];
-            # skill-citations writes this skill's footnotes straight after its
-            # last list, where prettier would indent them into the list; its
-            # `verify` then fails.
-            settings.formatter.prettier.excludes = [
-              "skills/shell-hygiene/references/secrets-through-secretspec.md"
-            ];
+            programs = {
+              nixfmt.enable = true;
+              ruff-format.enable = true;
+              yamlfmt.enable = true;
+            };
             settings.formatter.markdown-sentence-per-line = {
               command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
               includes = [ "*.md" ];
