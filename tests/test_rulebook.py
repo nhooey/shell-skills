@@ -1,4 +1,4 @@
-"""Tests for tools/rulebook.py's argument parsing and pure core."""
+"""Tests for scripts/rulebook.py's argument parsing and pure core."""
 
 import contextlib
 import io
@@ -7,7 +7,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import rulebook  # noqa: E402
 

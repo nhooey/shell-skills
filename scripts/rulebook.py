@@ -7,7 +7,7 @@ Commands:
       Run each rulebook's own `tests` fixtures through the plugin's
       PreToolUse hook, as Claude Code runs it, and fail on any fixture whose
       outcome differs. With no RULEBOOK, tests every
-      `.cc-safety-net/rules/*/rulebook.json` under the current directory.
+      `rulebooks/*/rulebook.json` under the current directory.
       Each --transparent-wrapper names a command, such as `nix`, written
       into the test config's `transparent_wrappers`, so the rulebook's rules
       also apply to a protected command run through it.
@@ -29,7 +29,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-DEFAULT_GLOB = ".cc-safety-net/rules/*/rulebook.json"
+DEFAULT_GLOB = "rulebooks/*/rulebook.json"
 
 
 # Pure core
@@ -39,7 +39,7 @@ def parse_args(argv):
     parser = argparse.ArgumentParser(
         prog="rulebook",
         description="Work with this repository's CC Safety Net rulebooks.",
-        epilog="Example: rulebook test .cc-safety-net/rules/shell-hygiene/rulebook.json",
+        epilog="Example: rulebook test rulebooks/shell-hygiene/rulebook.json",
     )
     parser.add_argument(
         "--plugin",
