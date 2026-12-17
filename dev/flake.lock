@@ -168,7 +168,7 @@
     },
     "skill-authoring-skills": {
       "inputs": {
-        "agent-skill-flake": [
+        "agent-skills-nix": [
           "dev-agent-skills-nix"
         ],
         "flake-parts": [
@@ -179,17 +179,14 @@
         ],
         "systems": [
           "dev-systems"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1796313475,
-        "narHash": "sha256-e67XXNwUxytPP0jD3b30jQF0uxA1YRST+zw6dMai5VA=",
+        "lastModified": 1797378277,
+        "narHash": "sha256-VM0L9yUTnveLdfGWV5R5aIRA9YHCHIA5HyFEEJOLbnU=",
         "owner": "nhooey",
         "repo": "skill-authoring-skills",
-        "rev": "77425d293abe6f33bd0dafc1769fd6383b2c59ae",
+        "rev": "7a6b040f8508321b046fd77657a75a326b5d0049",
         "type": "github"
       },
       "original": {

@@ -49,8 +49,7 @@
         nixpkgs.follows = "dev-nixpkgs";
         systems.follows = "dev-systems";
         flake-parts.follows = "dev-flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "dev-agent-skills-nix";
+        agent-skills-nix.follows = "dev-agent-skills-nix";
       };
     };
 
