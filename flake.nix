@@ -31,8 +31,8 @@
     }@inputs:
     let
       # The skills this repo outputs: every skill under ./skills built into
-      # per-skill packages plus the base install/preview apps. Project AI skills
-      # for contributors are declared separately in `.agents/skills.yaml`.
+      # per-skill packages. Project AI skills for contributors are declared
+      # separately in `.agents/skills.yaml`.
       base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = import ./source.nix;
@@ -82,7 +82,6 @@
         { system, ... }:
         {
           packages = base.packages.${system};
-          apps = base.apps.${system};
         };
     };
 }
