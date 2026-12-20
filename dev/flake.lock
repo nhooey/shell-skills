@@ -19,9 +19,6 @@
     },
     "dev-agent-skills-nix": {
       "inputs": {
-        "devshell": [
-          "devshell"
-        ],
         "flake-parts": [
           "dev-flake-parts"
         ],
@@ -30,17 +27,14 @@
         ],
         "systems": [
           "dev-systems"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1796312898,
-        "narHash": "sha256-Q3CjxoUPMiZM5LCYj3jXVMANKtP6DlBTZ5w2MgNSfRA=",
+        "lastModified": 1797679235,
+        "narHash": "sha256-GpCFYZ5+iw0GifcdVVcpRSO0Dt1ai7BFj7ij8GQJDvg=",
         "owner": "nhooey",
         "repo": "agent-skills-nix",
-        "rev": "7e4bceef5c0190a06ed2f1a9f9ba1a205779c67d",
+        "rev": "603c8735987a5d60b80c246bc28acab2b316c79f",
         "type": "github"
       },
       "original": {
@@ -134,17 +128,14 @@
         "systems": [
           "dev-systems"
         ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ],
         "unicode-cldr": "unicode-cldr"
       },
       "locked": {
-        "lastModified": 1796388787,
-        "narHash": "sha256-Di1mIcBCr3VCPiLxR6dM+y4CVKPCrX/ljudJSjY+yto=",
+        "lastModified": 1797676909,
+        "narHash": "sha256-RBmn5Q/0f+XXbxsTnqmR8FHQDf6gsef3e8GQimpU49g=",
         "owner": "nhooey",
         "repo": "document-skills",
-        "rev": "d5116677398307a474d3d49bdc378de75d7e044e",
+        "rev": "952257efd6f6cda5177b3b57e236a8dfe0fa175f",
         "type": "github"
       },
       "original": {
@@ -182,11 +173,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797378277,
-        "narHash": "sha256-VM0L9yUTnveLdfGWV5R5aIRA9YHCHIA5HyFEEJOLbnU=",
+        "lastModified": 1797805962,
+        "narHash": "sha256-cA0oRVWvGJDGwNehgv90sC04SVfpOr3UlqLyDl0R19g=",
         "owner": "nhooey",
         "repo": "skill-authoring-skills",
-        "rev": "7a6b040f8508321b046fd77657a75a326b5d0049",
+        "rev": "865d8d93c22572350206e9ed0851399ace0beba0",
         "type": "github"
       },
       "original": {
