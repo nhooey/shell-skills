@@ -19,6 +19,7 @@ Load the reference for the operation you are about to run.
 - Route HTTP/API tokens through Credentinel (`credentinel-daemon`) so raw tokens never enter the agent's environment; read non-HTTP local secrets through SecretSpec with a reason at point of use, and never write secrets to disk or env files.
 - Keep installs and config project-local; ask before machine-wide changes (`sudo`, `brew`, `npm -g`, `defaults write`, `git config --global`).
 - Turn repeated commands into tested CLI tools; use long options in reusable scripts, docs, and Makefiles.
+- Group trivial inline Python setup with `;` and use clean indentation for visual coherence so each visual line is one conceptual step.
 
 ## Topics
 
@@ -32,6 +33,7 @@ Load the reference for the operation you are about to run.
 | Use an HTTP/API token, read a local secret, edit `secretspec.toml`, or handle a failed `secretspec` read | [references/secrets-through-secretspec.md](references/secrets-through-secretspec.md) |
 | Write a repeated script/pipeline, or document a multi-step command recipe                                | [references/commands-as-cli-tools.md](references/commands-as-cli-tools.md)           |
 | Write a reusable command in a script, Makefile, CI, doc, commit, or reply                                | [references/long-options.md](references/long-options.md)                             |
+| Format an inline Python snippet with conceptual `;` grouping and clean indentation                       | [references/readable-formatting.md](references/readable-formatting.md)               |
 
 ## Harness and optional scaffolding
 
