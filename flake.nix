@@ -3,11 +3,14 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    systems.url = "github:nix-systems/default";
+
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+
+    systems.url = "github:nix-systems/default";
+
     # `agent-skills-nix` is the builder library, not a skill — it turns skill
     # directories into installable flakes and aggregates them. It carries zero
     # skill inputs, so keeping it here does not drag the skill mesh into the
@@ -15,9 +18,9 @@
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
       inputs = {
+        flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
-        flake-parts.follows = "flake-parts";
       };
     };
   };
@@ -31,13 +34,15 @@
     }@inputs:
     let
       # The skills this repo outputs: every skill under ./skills built into
-      # per-skill packages. Project AI skills for contributors are declared
-      # separately in `.agents/skills.yaml`.
+      # per-skill packages, paired with discovered `norma` v1.0 check-fragments
+      # catalogs attached via `passthru.checkFragments`. Project AI skills for
+      # contributors are declared separately in `.agents/skills.yaml`.
       base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = import ./source.nix;
         skillsDir = ./skills;
         packagePrefix = "agent-skill-";
+        checkFragments = agent-skills-nix.lib.discoverCheckFragments ./linters;
         # Ship the reference pages a SKILL.md links beside it (examples.md,
         # commands.md, ...), plus harness-specific and optional tier files; by
         # default only SKILL.md, references/ and scripts/ are installed.
@@ -60,7 +65,7 @@
       };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = import inputs.systems;
+      systems = agent-skills-nix.lib.defaultSystems;
       imports = [
         inputs.flake-parts.flakeModules.partitions
       ];
