@@ -1,0 +1,4 @@
+# Project-level citena verification policy for shell-skills.
+policy:
+  require_public: true
+  forbid_unused_witnesses: true

@@ -1,0 +1,121 @@
+schema_version: 1
+works:
+  secretspec:
+    work_id: secretspec
+    title: SecretSpec
+    publisher: Cachix
+    url: https://github.com/cachix/secretspec
+sources:
+  secretspec-audit:
+    witness:
+      kind: git_file
+      work_id: secretspec
+      repo: https://github.com/cachix/secretspec
+      rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
+      path: docs/src/content/docs/concepts/audit.md
+      presentation_url: https://github.com/cachix/secretspec/blob/v0.21.1/docs/src/content/docs/concepts/audit.md
+      title: SecretSpec Audit Logging documentation (v0.21.1)
+      visibility: public
+      license: Apache-2.0
+    snapshot:
+      path: secretspec/docs/src/content/docs/concepts/audit.md
+      mode: verbatim
+      sha256: sha256:33001effe7d7b0045c36826690e6d2d198201932e4c284728b0f2b8f7d963673
+    tags:
+      - secretspec
+      - audit
+  secretspec-caching:
+    witness:
+      kind: git_file
+      work_id: secretspec
+      repo: https://github.com/cachix/secretspec
+      rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
+      path: docs/src/content/docs/concepts/providers/caching.mdx
+      presentation_url: https://github.com/cachix/secretspec/blob/v0.21.1/docs/src/content/docs/concepts/providers/caching.mdx
+      title: SecretSpec Provider caching documentation (v0.21.1)
+      visibility: public
+      license: Apache-2.0
+    snapshot:
+      path: secretspec/docs/src/content/docs/concepts/providers/caching.mdx
+      mode: verbatim
+      sha256: sha256:05ce162ff4e9d8c597cbb77684f28c98532e185fa492796bea16a54aa3e094d0
+    tags:
+      - secretspec
+      - caching
+  secretspec-config-rs:
+    witness:
+      kind: git_file
+      work_id: secretspec
+      repo: https://github.com/cachix/secretspec
+      rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
+      path: secretspec/src/config.rs
+      presentation_url: https://github.com/cachix/secretspec/blob/v0.21.1/secretspec/src/config.rs
+      title: SecretSpec GlobalConfig path and macOS XDG migration (v0.21.1)
+      visibility: public
+      license: Apache-2.0
+    snapshot:
+      path: secretspec/secretspec/src/config.rs
+      mode: excerpt
+      excerpt:
+        lines:
+          - 2908
+          - 2995
+      sha256: sha256:7cf2818134c6540133d36d9aa77bb26c6a72e04944d764f43099bfb9e3d0387e
+      upstream_sha256: sha256:5181a217182c4b0e8a8b232553b643787cefc4bb2841e64ade35d56f512bfc1c
+    tags:
+      - secretspec
+      - config
+  secretspec-configuration:
+    witness:
+      kind: git_file
+      work_id: secretspec
+      repo: https://github.com/cachix/secretspec
+      rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
+      path: docs/src/content/docs/reference/configuration.mdx
+      presentation_url: https://github.com/cachix/secretspec/blob/v0.21.1/docs/src/content/docs/reference/configuration.mdx
+      title: SecretSpec configuration reference (v0.21.1)
+      visibility: public
+      license: Apache-2.0
+    snapshot:
+      path: secretspec/docs/src/content/docs/reference/configuration.mdx
+      mode: verbatim
+      sha256: sha256:613669a3a02c918ba05bb5edd6e451281dbcc1d341c7e6731ccefb9cb00fdc67
+    tags:
+      - secretspec
+      - configuration
+  secretspec-onepassword:
+    witness:
+      kind: git_file
+      work_id: secretspec
+      repo: https://github.com/cachix/secretspec
+      rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
+      path: docs/src/content/docs/providers/onepassword.mdx
+      presentation_url: https://github.com/cachix/secretspec/blob/v0.21.1/docs/src/content/docs/providers/onepassword.mdx
+      title: SecretSpec 1Password provider documentation (v0.21.1)
+      visibility: public
+      license: Apache-2.0
+    snapshot:
+      path: secretspec/docs/src/content/docs/providers/onepassword.mdx
+      mode: verbatim
+      sha256: sha256:35616715b34712afc70b98c9b1f6f03d19239b0e993bd4a103b4f900b7737c90
+    tags:
+      - secretspec
+      - onepassword
+  secretspec-providers:
+    witness:
+      kind: git_file
+      work_id: secretspec
+      repo: https://github.com/cachix/secretspec
+      rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
+      path: docs/src/content/docs/concepts/providers.mdx
+      presentation_url: https://github.com/cachix/secretspec/blob/v0.21.1/docs/src/content/docs/concepts/providers.mdx
+      title: SecretSpec Providers documentation (v0.21.1)
+      visibility: public
+      license: Apache-2.0
+    snapshot:
+      path: secretspec/docs/src/content/docs/concepts/providers.mdx
+      mode: verbatim
+      sha256: sha256:2f70fdab04e57cbf99e58f6070d41cb29dc86cbe97e9da99198601845d90ce5b
+    tags:
+      - secretspec
+      - providers

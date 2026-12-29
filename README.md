@@ -7,7 +7,7 @@ A command that acts on everything matching a pattern — `pkill -f`, `rm -rf *`,
 Each skill here names those commands, what they reach, and the narrower command to run instead.
 
 Each skill is a self-contained directory under [`skills/`](skills/) with a `SKILL.md` that an agent loads on demand.
-Skills are built by [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
+Skills are built by [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix) and expose their declarative [`norma`](https://github.com/nhooey/norma) v`1.0` check catalog via `passthru.checkFragments`.
 Git commands have their own skill, [`git-hygiene-avoid-sweeping-operations`](https://github.com/nhooey/git-skills/tree/master/skills/git-hygiene-avoid-sweeping-operations) in git-skills.
 
 ## Skills
@@ -18,11 +18,18 @@ Git commands have their own skill, [`git-hygiene-avoid-sweeping-operations`](htt
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`target-processes-by-pid`](skills/shell-hygiene/references/target-processes-by-pid.md)       | Signal only the PID you started or confirmed; no `pkill`, `killall`, `pgrep -f \| xargs kill` or port-based kills.                                             |
 | [`delete-named-paths`](skills/shell-hygiene/references/delete-named-paths.md)                 | List, then delete the paths you created by name; no globs, unchecked variables or unseen `find -delete`.                                                       |
+| [`scoped-search-paths`](skills/shell-hygiene/references/scoped-search-paths.md)               | Scope recursive searches, `find`, `grep`, and disk-usage walks to the project or a named subdirectory, never `/` or `$HOME`.                                   |
 | [`no-machine-wide-changes`](skills/shell-hygiene/references/no-machine-wide-changes.md)       | Keep changes in the project; ask before `sudo`, global installs and upgrades, pruning, services and dotfiles.                                                  |
 | [`symbolic-permission-modes`](skills/shell-hygiene/references/symbolic-permission-modes.md)   | Write permissions as symbolic modes such as `ug+rw`, never octal numbers like `755`, which reset every bit.                                                    |
 | [`secrets-through-secretspec`](skills/shell-hygiene/references/secrets-through-secretspec.md) | Route HTTP/API tokens through Credentinel (`credentinel-daemon`); read non-HTTP local secrets through SecretSpec with a reason into one command's environment. |
 | [`commands-as-cli-tools`](skills/shell-hygiene/references/commands-as-cli-tools.md)           | A command run twice becomes a committed tool with commands, options and a dev shell entry; documents name it.                                                  |
 | [`long-options`](skills/shell-hygiene/references/long-options.md)                             | Written commands use `--recursive`, not `-r`, where the tool has it; macOS's BSD tools often don't.                                                            |
+| [`readable-formatting`](skills/shell-hygiene/references/readable-formatting.md)               | Group trivial inline Python setup with `;` and keep clean indentation so each visual line is one conceptual step.                                              |
+
+## Norma check fragments
+
+[`linters/shell-hygiene/check-fragments.yaml`](linters/shell-hygiene/check-fragments.yaml) defines `shell-hygiene`'s declarative `norma` v`1.0` `command-guard` (`parser: shell_ast`) and `shellcheck` rules.
+Both `packages.<system>.agent-skill-nhooey-shell-hygiene` and `packages.<system>.default` attach it via `passthru.checkFragments` so downstream flakes can pass the skill package directly to `norma.catalogs`.
 
 ## CC Safety Net rulebooks
 
@@ -74,7 +81,8 @@ Package outputs:
 
 ```bash
 nix develop      # enter the dev shell; run `menu` to list commands
-nix fmt          # nixfmt over *.nix, ruff over *.py, prettier over *.md / *.yaml
+nix fmt          # nixfmt over *.nix, ruff over *.py, yamlfmt over *.yaml / *.yml, sentence-per-line over *.md
 rulebook test --transparent-wrapper nix  # run the CC Safety Net rulebooks' fixtures through the pinned plugin's hook
-nix flake check  # treefmt, skill package builds, `skill-citations verify`, `rulebook test` and its unit tests
+citena verify --project citena --full-audit --public-only  # verify upstream citations and offline snapshots
+nix flake check  # treefmt, skill package builds, skill checks, citena-verify, norma-check-fragments, rulebook fixtures, and unit tests
 ```

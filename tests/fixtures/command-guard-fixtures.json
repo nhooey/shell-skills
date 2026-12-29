@@ -1,0 +1,276 @@
+{
+  "fixtures": [
+    {
+      "command": "brew upgrade",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.brew-machine-wide"
+    },
+    {
+      "command": "brew install jq",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.brew-machine-wide"
+    },
+    {
+      "command": "brew list",
+      "expect": "allowed"
+    },
+    {
+      "command": "brew services restart postgresql",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.brew-services"
+    },
+    {
+      "command": "brew services list",
+      "expect": "allowed"
+    },
+    {
+      "command": "chmod -R u+w .",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.chmod-chown-recursive"
+    },
+    {
+      "command": "chown -R me /usr/local",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.chmod-chown-recursive"
+    },
+    {
+      "command": "chmod 755 script.sh",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.chmod-numeric"
+    },
+    {
+      "command": "chmod 0600 key",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.chmod-numeric"
+    },
+    {
+      "command": "chmod u+x script.sh",
+      "expect": "allowed"
+    },
+    {
+      "command": "chmod u=rwx,go=rx script.sh",
+      "expect": "allowed"
+    },
+    {
+      "command": "defaults write com.apple.dock autohide -bool true",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.defaults-write"
+    },
+    {
+      "command": "defaults read com.apple.dock",
+      "expect": "allowed"
+    },
+    {
+      "command": "docker system prune -a",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.docker-prune"
+    },
+    {
+      "command": "docker ps",
+      "expect": "allowed"
+    },
+    {
+      "command": "gh auth status --show-token",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.gh-auth-show-token"
+    },
+    {
+      "command": "gh auth status -ht github.com",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.gh-auth-show-token"
+    },
+    {
+      "command": "gh auth token",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.gh-auth-token"
+    },
+    {
+      "command": "gh auth status -h github.com",
+      "expect": "allowed"
+    },
+    {
+      "command": "gh pr list",
+      "expect": "allowed"
+    },
+    {
+      "command": "gh config get -h github.com oauth_token",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.gh-config-token"
+    },
+    {
+      "command": "gh config get git_protocol",
+      "expect": "allowed"
+    },
+    {
+      "command": "launchctl unload ~/Library/LaunchAgents/x.plist",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.launchctl-change"
+    },
+    {
+      "command": "launchctl list",
+      "expect": "allowed"
+    },
+    {
+      "command": "nix-collect-garbage -d",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.nix-collect-garbage"
+    },
+    {
+      "command": "nix store gc",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.nix-store-gc"
+    },
+    {
+      "command": "nix build .#default",
+      "expect": "allowed"
+    },
+    {
+      "command": "npm install -g typescript",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.npm-global"
+    },
+    {
+      "command": "npm install",
+      "expect": "allowed"
+    },
+    {
+      "command": "op document get abc",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-document-get"
+    },
+    {
+      "command": "op document list",
+      "expect": "allowed"
+    },
+    {
+      "command": "op item get abc --format json",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-item-format"
+    },
+    {
+      "command": "env FOO=1 op item get abc --format=json",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-item-format"
+    },
+    {
+      "command": "op item list --format json",
+      "expect": "allowed"
+    },
+    {
+      "command": "op item get abc --reveal --fields password",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-item-reveal"
+    },
+    {
+      "command": "op item get abc --otp",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-item-reveal"
+    },
+    {
+      "command": "op item get abc --fields \"public key\"",
+      "expect": "allowed"
+    },
+    {
+      "command": "op read op://vault/item/field",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-read-run-inject"
+    },
+    {
+      "command": "op run -- env",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-read-run-inject"
+    },
+    {
+      "command": "op inject -i t.tpl",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-read-run-inject"
+    },
+    {
+      "command": "op whoami",
+      "expect": "allowed"
+    },
+    {
+      "command": "op signin --raw",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.op-signin-raw"
+    },
+    {
+      "command": "op signin",
+      "expect": "allowed"
+    },
+    {
+      "command": "pkill -f server",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.pkill-killall"
+    },
+    {
+      "command": "sh -c 'killall node'",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.pkill-killall"
+    },
+    {
+      "command": "kill 12345",
+      "expect": "allowed"
+    },
+    {
+      "command": "rsync -a --delete src/ dst/",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.rsync-delete"
+    },
+    {
+      "command": "rsync -a src/ dst/",
+      "expect": "allowed"
+    },
+    {
+      "command": "secretspec run -- op read op://vault/item/field",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.secretspec-run-op"
+    },
+    {
+      "command": "secretspec run -- env",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.secretspec-run-print"
+    },
+    {
+      "command": "secretspec run --reason \"tofu: plan infrastructure changes\" -- tofu plan",
+      "expect": "allowed"
+    },
+    {
+      "command": "security dump-keychain -d",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.security-dump-keychain"
+    },
+    {
+      "command": "security find-generic-password -s svc -w",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.security-print-password"
+    },
+    {
+      "command": "security find-generic-password -gs svc",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.security-print-password"
+    },
+    {
+      "command": "security find-generic-password -s svc",
+      "expect": "allowed"
+    },
+    {
+      "command": "systemctl restart nginx",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.systemctl-change"
+    },
+    {
+      "command": "systemctl status nginx",
+      "expect": "allowed"
+    },
+    {
+      "command": "lsof -ti :3000 | xargs kill",
+      "expect": "blocked",
+      "rule_id": "shell-hygiene.guard.xargs-kill"
+    },
+    {
+      "command": "lsof -i :3000",
+      "expect": "allowed"
+    }
+  ]
+}

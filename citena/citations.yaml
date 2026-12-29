@@ -1,0 +1,202 @@
+schema_version: 1
+verification_status: verified
+citations:
+  - source_id: secretspec-config-rs
+    mode: cite
+    verification_status: verified
+    span:
+      exact: "Ok(strategy.config_dir().join(\"config.toml\"))"
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:7cf2818134c6540133d36d9aa77bb26c6a72e04944d764f43099bfb9e3d0387e
+      quote_sha256: sha256:a5594467ba29f8f6e61c664575e185861cb5cbbbdff8d695ced840fc628ddac7
+    release_range:
+      since: v0.7.2
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^global-path]"
+  - source_id: secretspec-config-rs
+    mode: cite
+    verification_status: verified
+    span:
+      exact: "/// to the XDG location (~/.config/secretspec/)."
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:7cf2818134c6540133d36d9aa77bb26c6a72e04944d764f43099bfb9e3d0387e
+      quote_sha256: sha256:3f9a98e8fe5fa2c21e72148dce597c3e2a76a727ae844fb228e3d60fa77cd9e1
+    release_range:
+      since: v0.7.2
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^macos-path]"
+  - source_id: secretspec-providers
+    mode: cite
+    verification_status: verified
+    container:
+      kind: list_item
+      heading_path:
+        - configure-provider-aliases
+      index: 1
+    span:
+      exact: "Define user aliases in `[defaults.providers]` in\n  `~/.config/secretspec/config.toml`."
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:2f70fdab04e57cbf99e58f6070d41cb29dc86cbe97e9da99198601845d90ce5b
+      container_exact_sha256: sha256:76e332ccaa34041eec9cac4318c402b7399ddae415705bef3818a4db19b97dfb
+      container_norm_sha256: sha256:34aa8655f693f5600abcb212bbf84aeb58482cd8ed5fd4e94d2ef7fc6a3243fc
+      quote_sha256: sha256:f9623e9fdd83240f9af3fcd7f47b628524f42ae91e0d3440b500eecd6b479ba3
+    release_range:
+      since: v0.18.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^user-aliases]"
+  - source_id: secretspec-providers
+    mode: cite
+    verification_status: verified
+    container:
+      kind: paragraph
+      heading_path:
+        - configure-provider-aliases
+      index: 3
+    span:
+      exact: "If both scopes define the same alias, the project alias takes precedence."
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:2f70fdab04e57cbf99e58f6070d41cb29dc86cbe97e9da99198601845d90ce5b
+      container_exact_sha256: sha256:8886d3311d975ae9801172c4f48ae5caf2b1ecc051919f9adc74a9ef3f8f54a5
+      container_norm_sha256: sha256:8886d3311d975ae9801172c4f48ae5caf2b1ecc051919f9adc74a9ef3f8f54a5
+      quote_sha256: sha256:8886d3311d975ae9801172c4f48ae5caf2b1ecc051919f9adc74a9ef3f8f54a5
+    release_range:
+      since: v0.18.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^alias-precedence]"
+  - source_id: secretspec-providers
+    mode: cite
+    verification_status: verified
+    container:
+      kind: paragraph
+      heading_path:
+        - configure-provider-aliases
+        - alias-ref-templates-alias-ref-templates-019
+      index: 3
+    span:
+      exact: "These commands modify only `~/.config/secretspec/config.toml`."
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:2f70fdab04e57cbf99e58f6070d41cb29dc86cbe97e9da99198601845d90ce5b
+      container_exact_sha256: sha256:7a4739b458ed36d7b3a042c589078bcf04e971955c47a7e0ce8f0cd223658bed
+      container_norm_sha256: sha256:8859ed83c8b5440228c64312e82273beaeee85b4efb0853748ec9b896580ba1a
+      quote_sha256: sha256:574fb1dff8c5a2b0eb322465f920e70a91124d0a7f4434dd243a69417ab2a64d
+    release_range:
+      since: v0.18.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^cli-writes-global]"
+  - source_id: secretspec-caching
+    mode: cite
+    verification_status: verified
+    container:
+      kind: paragraph
+      heading_path:
+        - cache-one-provider-cache-one-provider-019
+      index: 1
+    span:
+      exact: "Add `cache` to the remote provider alias and select that same alias normally:"
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:05ce162ff4e9d8c597cbb77684f28c98532e185fa492796bea16a54aa3e094d0
+      container_exact_sha256: sha256:fe24b2e555c68f9ed96260dbb4354c51e2bc8524f255307b784770a2ddd8900a
+      container_norm_sha256: sha256:fe24b2e555c68f9ed96260dbb4354c51e2bc8524f255307b784770a2ddd8900a
+      quote_sha256: sha256:fe24b2e555c68f9ed96260dbb4354c51e2bc8524f255307b784770a2ddd8900a
+    release_range:
+      since: v0.20.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^alias-cache]"
+  - source_id: secretspec-onepassword
+    mode: cite
+    verification_status: verified
+    container:
+      kind: paragraph
+      heading_path:
+        - configuration
+        - uri-format
+      index: 3
+    span:
+      exact: "The URI names a vault only; item paths (e.g. `onepassword://Vault/item/field`)\nare rejected."
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:35616715b34712afc70b98c9b1f6f03d19239b0e993bd4a103b4f900b7737c90
+      container_exact_sha256: sha256:4e0278d450ae9e484adcada63cc6e92ee55f8f101d6dcb8ed7b93df423db5942
+      container_norm_sha256: sha256:68e03fb6b4106e122acff0ef67758f80dabea1b235e31d1f254f6873458b2f39
+      quote_sha256: sha256:4625470df67d32fcb6f7a8eafe8a4014d6db9f523a6be4db5700554762037cbc
+    release_range:
+      since: v0.18.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^uri-vault-only]"
+  - source_id: secretspec-onepassword
+    mode: cite
+    verification_status: verified
+    container:
+      kind: list_item
+      heading_path:
+        - use-existing-secrets
+      index: 1
+    span:
+      exact: "`field`: the field label. Without `field`, the item is read like a\n  convention secret (its value or password field), and writes edit the `value`\n  field."
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:35616715b34712afc70b98c9b1f6f03d19239b0e993bd4a103b4f900b7737c90
+      container_exact_sha256: sha256:d77aee95fe0eb5f523a6d45036516d6a602e24832bf5ddc771c9d6fa9b4534fe
+      container_norm_sha256: sha256:a9752c546abd399e7f84b92625c9537ca40722cc6c0b569413776ec191a5f0a3
+      quote_sha256: sha256:f4be93ba6d05ba384ab05764ec799b7fc02d0d36b9efda9fcd40310d1dd1af0b
+    release_range:
+      since: v0.18.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^ref-field]"
+  - source_id: secretspec-onepassword
+    mode: cite
+    verification_status: verified
+    container:
+      kind: paragraph
+      heading_path:
+        - use-existing-secrets
+      index: 6
+    span:
+      exact: "Items are never\ncreated through a ref."
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:35616715b34712afc70b98c9b1f6f03d19239b0e993bd4a103b4f900b7737c90
+      container_exact_sha256: sha256:d42fdc84ce7fdc6b6870dadabd1ca9dac423dc99a88ef2bacb4cef96d5f33cb1
+      container_norm_sha256: sha256:466ff10773aab78c59f1e6b4f692a09daa6f75b451dbaf049231f017e5c3612c
+      quote_sha256: sha256:6c18eb925aba460f45198539fe304dd9e2aef94bba1bcc4c024cf48283057385
+    release_range:
+      since: v0.18.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^ref-no-create]"
+  - source_id: secretspec-configuration
+    mode: cite
+    verification_status: verified
+    container:
+      kind: table
+      heading_path:
+        - secretspec-toml-reference
+        - project-section
+        - requiring-a-reason-for-secret-access
+      index: 0
+    span:
+      exact: "`\"agents\"` (default) | Require a reason only when SecretSpec heuristically classifies the current process as an AI agent."
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:613669a3a02c918ba05bb5edd6e451281dbcc1d341c7e6731ccefb9cb00fdc67
+      container_exact_sha256: sha256:3cbc242f09e5da1931c5e85c6f91e4c7c7ca0690fd1862763352a6e4fa9b419c
+      container_norm_sha256: sha256:3cbc242f09e5da1931c5e85c6f91e4c7c7ca0690fd1862763352a6e4fa9b419c
+      quote_sha256: sha256:9b67458a2f10e761c29ba515da854346a700e571db5c480078e30f4a99bf3d23
+    release_range:
+      since: v0.20.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^require-reason]"
+  - source_id: secretspec-audit
+    mode: cite
+    verification_status: verified
+    container:
+      kind: table
+      heading_path:
+        - what-a-record-looks-like
+      index: 0
+    span:
+      exact: "| `reason` | The reason supplied via `--reason` / `SECRETSPEC_REASON` / the SDK, if any |"
+      match_mode: raw_markdown
+    hashes:
+      file_sha256: sha256:33001effe7d7b0045c36826690e6d2d198201932e4c284728b0f2b8f7d963673
+      container_exact_sha256: sha256:8c553ef6850e944ae4de2faa32742847cc9d06135e8713c994fb7b31708ce325
+      container_norm_sha256: sha256:8c553ef6850e944ae4de2faa32742847cc9d06135e8713c994fb7b31708ce325
+      quote_sha256: sha256:e13b3ad73bf47eb005ccb15de9943ca185ce0249ed265884527bd0739c06bd2f
+    release_range:
+      since: v0.12.0
+    notes: "skills/shell-hygiene/references/secrets-through-secretspec.md [^audit-reason]"
