@@ -4,6 +4,8 @@ _List first, then delete the paths you created, by name._
 
 ## Rules
 
+- **Use version control for tracked or staged paths.**
+  Remove files and directories managed by version control (including staged, uncommitted paths) with the VCS facility (for example `git rm <path>` or `git rm -r <dir>`), never `rm` or `trash`, so every `rm` and `trash` invocation operates strictly on untracked, unstaged paths.
 - **Delete named paths only.**
   Never delete with globs (`rm -rf *`, `.*`, `./*`, `/tmp/*`), unchecked variables (`rm -rf "$DIR"/`), or unseen `find ... -delete` / `find ... -exec rm`.
   Guard variable paths with `${DIR:?}/name` so an empty variable aborts.

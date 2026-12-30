@@ -13,7 +13,7 @@ Load the reference for the operation you are about to run.
 ## Core invariants
 
 - Signal only confirmed literal PIDs (`ps -p <pid>`), never `pkill`/`killall`/`pgrep | xargs kill`.
-- Delete only named paths after listing, never by glob or unchecked variable.
+- Delete only named untracked, unstaged paths after listing, never by glob or unchecked variable; remove anything in version control (including staged, uncommitted paths) with the VCS facility (e.g. `git rm` / `git rm -r`), never `rm` or `trash`.
 - Scope recursive searches to the project or a named subdirectory, never `/` or `$HOME` (see [references/scoped-search-paths.md](references/scoped-search-paths.md)).
 - Use symbolic `chmod` modes (`u+x`, `go-w`), never octal numbers.
 - Route HTTP/API tokens through Credentinel (`credentinel-daemon`) so raw tokens never enter the agent's environment; read non-HTTP local secrets through SecretSpec with a reason at point of use, and never write secrets to disk or env files.
