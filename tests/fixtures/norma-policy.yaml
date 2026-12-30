@@ -2,5 +2,6 @@ schema_version: "1.0"
 targets:
   harnesses:
     - claude-code
+    - antigravity-cli
   git_runner: lefthook
   forge: github

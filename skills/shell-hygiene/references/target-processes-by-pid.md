@@ -18,4 +18,4 @@ _Signal only a PID you started or have confirmed, written as a literal number, o
   Show the user the matching PIDs and command lines and ask which, if any, to stop.
 
 For worked comparison tables and step-by-step commands, see [../model-tiers/standard.md](../model-tiers/standard.md).
-For Claude Code Safety Net rules and deny-rule notes, see [../harness/claude-code.md](../harness/claude-code.md).
+For Claude Code `command-guard` and deny-rule notes, see [../harness/claude-code.md](../harness/claude-code.md).

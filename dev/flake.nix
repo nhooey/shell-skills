@@ -15,20 +15,12 @@
 
     dev-systems.url = "github:nix-systems/default";
 
-    # CC Safety Net's plugin build, whose hook `rulebook test` runs the
-    # rulebook's fixtures through, in the dev shell and in
-    # `checks.cc-safety-net-rulebook-shell-hygiene`. Pinned by dev/flake.lock
-    # to the rev nhooey/agent-plugins-nixpkgs installs.
-    cc-safety-net = {
-      url = "github:kenryu42/cc-safety-net/plugin";
-      flake = false;
-    };
-
+    # Keep `citena`'s own pinned `nixpkgs` (no `nixpkgs.follows = "dev-nixpkgs"`)
+    # so `citena-graal` hits the Nix store cache cleanly across consumers.
     citena = {
       url = "github:nhooey/citena";
       inputs = {
         flake-parts.follows = "dev-flake-parts";
-        nixpkgs.follows = "dev-nixpkgs";
         systems.follows = "dev-systems";
       };
     };
@@ -57,11 +49,12 @@
       };
     };
 
+    # Keep `norma`'s own pinned `nixpkgs` (no `nixpkgs.follows = "dev-nixpkgs"`)
+    # so `norma-graal` hits the Nix store cache cleanly across consumers.
     norma = {
       url = "github:nhooey/norma";
       inputs = {
         flake-parts.follows = "dev-flake-parts";
-        nixpkgs.follows = "dev-nixpkgs";
         systems.follows = "dev-systems";
       };
     };

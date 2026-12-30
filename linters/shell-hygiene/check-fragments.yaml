@@ -418,6 +418,49 @@ checks:
         commands:
           - "nix-collect-garbage"
       message: "Deletes Nix store paths other projects and sessions use; leave garbage collection to the user."
+  - rule_id: "shell-hygiene.guard.nix-run-secret-read"
+    tool: "command-guard"
+    modality: "deterministic"
+    kind: "command_guard"
+    determinism: "deterministic"
+    sandbox_safe: true
+    cost_class: "instant"
+    scope: "file"
+    autofix: "none"
+    canonical_tools:
+      - "tool.shell"
+    tags:
+      - "shell"
+      - "safety"
+      - "secrets"
+    default_placement:
+      stages:
+        - "pre-tool"
+      mode: "error"
+      on_capability_gap: "fail"
+    description: "Block running secret-printing op, gh, or security commands through nix run."
+    traces_to:
+      - "shell-hygiene/secrets-through-secretspec"
+    fragment:
+      parser: "shell_ast"
+      action: "deny"
+      match:
+        commands:
+          - "nix"
+        subcommands:
+          - "run"
+        args_any:
+          - "--otp"
+          - "--reveal"
+          - "--show-token"
+          - "dump-keychain"
+          - "find-generic-password"
+          - "find-internet-password"
+          - "inject"
+          - "oauth_token"
+          - "read"
+          - "token"
+      message: "Runs a secret-printing `op`, `gh`, or `security` command through `nix run`; route HTTP/API tokens through Credentinel or read local secrets through SecretSpec."
   - rule_id: "shell-hygiene.guard.nix-store-gc"
     tool: "command-guard"
     modality: "deterministic"
