@@ -1,18 +1,17 @@
 # Claude Code harness notes
 
-## CC Safety Net rulebooks
+## Command-guard enforcement
 
-[CC Safety Net](https://github.com/kenryu42/claude-code-safety-net) enforces built-in `rm -rf` (outside the working directory) and `find -delete` blocks, plus two rulebooks from `nhooey/shell-skills`:
+Shell-safety and secret-printing rules for `shell-hygiene` live declaratively in `linters/shell-hygiene/check-fragments.yaml` (`norma` v`1.0` `command-guard` rules with `parser: shell_ast`) and are enforced at `PreToolUse` by standalone `bin/command-guard` hook binaries alongside CC Safety Net's built-in `rm -rf` (outside the working directory) and `find -delete` blocks:
 
-- `shell-hygiene`: blocks `pkill`, `killall`, `xargs kill`, `rsync --delete`, recursive `chmod`/`chown`, Homebrew and global npm changes, Nix garbage collection, `docker ... prune`, service changes, `defaults write`, `chmod` with common numeric modes (e.g. `755`, `0644`), `op read`, `op item get --reveal`, `gh auth token`, `gh auth status --show-token`, `gh config get oauth_token`, `security find-generic-password -w`, `secretspec run -- env`, and `secretspec run -- op ...`.
-- `shell-hygiene-secrets`: blocks `op item get --format json`, `op document get`, `op run`, `op inject`, `op signin --raw`, and secret-printing `op`, `gh`, or `security` commands run through `nix run`.
+- Process targeting and destructive deletes: blocks `pkill`, `killall`, `xargs kill`/`pkill`/`killall`, and `rsync --delete`.
+- Permissions and machine-wide scope: blocks recursive `chmod`/`chown`, common octal `chmod` modes (such as `755` or `0644`), Homebrew mutations and `brew services`, global `npm`, Nix garbage collection, `docker ... prune`, `launchctl`/`systemctl` unit mutations, and `defaults write`.
+- Secret-printing commands: blocks `op read`, `op run`, `op inject`, `op document get`, `op signin --raw`, `op item --reveal`/`--otp`, `op item get`/`create`/`edit --format` (while allowing `op item list --format json`), `gh auth token`, `gh auth status --show-token`/`-t`, `gh config get oauth_token`, `security -w`/`-g`/`dump-keychain`, `secretspec run -- env`/`printenv`/`op`, and secret-printing `nix run` invocations.
 
-A block reason tagged `[shell-hygiene/<rule>]` comes from these rulebooks.
 Take the alternative the block names rather than working around it.
 
-Known gaps not caught by the rulebooks (still governed by the skill rules):
+Known gaps not caught by `command-guard` (still governed by the skill rules):
 
-- `sudo` (CC Safety Net analyzes the wrapped command instead of blocking `sudo`).
 - `kill $(pgrep -f ...)` and `rm -rf "$DIR"/` with an empty variable.
 - `secretspec run -- sh -c 'echo ...'` and `op --account my item get X --format json`.
 

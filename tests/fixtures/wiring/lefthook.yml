@@ -1,0 +1,4 @@
+pre-commit:
+  jobs:
+    - name: norma-pre-commit
+      run: norma run --stage pre-commit --files {staged_files}

@@ -14,4 +14,4 @@ _Change only the project; ask before anything machine-wide._
 
 When a permission change is agreed, write it symbolically (see [symbolic-permission-modes.md](symbolic-permission-modes.md)).
 For worked comparison tables, see [../model-tiers/standard.md](../model-tiers/standard.md).
-For Claude Code Safety Net enforcement, see [../harness/claude-code.md](../harness/claude-code.md).
+For Claude Code `command-guard` enforcement, see [../harness/claude-code.md](../harness/claude-code.md).

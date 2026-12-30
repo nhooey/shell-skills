@@ -8,7 +8,7 @@ works:
 sources:
   secretspec-audit:
     witness:
-      kind: git_file
+      kind: vcs_file
       work_id: secretspec
       repo: https://github.com/cachix/secretspec
       rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
@@ -26,7 +26,7 @@ sources:
       - audit
   secretspec-caching:
     witness:
-      kind: git_file
+      kind: vcs_file
       work_id: secretspec
       repo: https://github.com/cachix/secretspec
       rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
@@ -44,7 +44,7 @@ sources:
       - caching
   secretspec-config-rs:
     witness:
-      kind: git_file
+      kind: vcs_file
       work_id: secretspec
       repo: https://github.com/cachix/secretspec
       rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
@@ -67,7 +67,7 @@ sources:
       - config
   secretspec-configuration:
     witness:
-      kind: git_file
+      kind: vcs_file
       work_id: secretspec
       repo: https://github.com/cachix/secretspec
       rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
@@ -85,7 +85,7 @@ sources:
       - configuration
   secretspec-onepassword:
     witness:
-      kind: git_file
+      kind: vcs_file
       work_id: secretspec
       repo: https://github.com/cachix/secretspec
       rev: 5a8927d2b800c604fee72970ffbd137c57820fd5
@@ -103,7 +103,7 @@ sources:
       - onepassword
   secretspec-providers:
     witness:
-      kind: git_file
+      kind: vcs_file
       work_id: secretspec
       repo: https://github.com/cachix/secretspec
       rev: 5a8927d2b800c604fee72970ffbd137c57820fd5

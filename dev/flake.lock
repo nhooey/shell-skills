@@ -16,33 +16,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798479700,
-        "narHash": "sha256-HQ3MLf+pBYxSNEudMxDd05Aezn34u2jtvoFdjPgx/rE=",
+        "lastModified": 1798532896,
+        "narHash": "sha256-ZS5OZq4lRew/58x4wEtmqT/26hASxcEXnbd6N17wmpU=",
         "owner": "nhooey",
         "repo": "agent-harness-specs",
-        "rev": "328ce38e2af4b7b498138921e407cb794f4987a1",
+        "rev": "04254f5e40886d7a8700ae9d65eb5ea62c5daa28",
         "type": "github"
       },
       "original": {
         "owner": "nhooey",
         "repo": "agent-harness-specs",
-        "type": "github"
-      }
-    },
-    "cc-safety-net": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792213229,
-        "narHash": "sha256-OdAUAfHcnUI4OyF4ixUni26Cw1n2XbJ7o7nrMr4teCU=",
-        "owner": "kenryu42",
-        "repo": "cc-safety-net",
-        "rev": "7d94f342c2c2a1d42299d26c060eac8c651b07c0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kenryu42",
-        "ref": "plugin",
-        "repo": "cc-safety-net",
         "type": "github"
       }
     },
@@ -52,19 +35,17 @@
         "flake-parts": [
           "dev-flake-parts"
         ],
-        "nixpkgs": [
-          "dev-nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs",
         "systems": [
           "dev-systems"
         ]
       },
       "locked": {
-        "lastModified": 1798532326,
-        "narHash": "sha256-UBerb+M5h0EE1OsLU1QBORfZnmBs96vga8OGKB8FwDQ=",
+        "lastModified": 1798621043,
+        "narHash": "sha256-3ET9DFII+YhDEk9Z0BWQd8A5AC/fkoKASlcqB65e3+Y=",
         "owner": "nhooey",
         "repo": "citena",
-        "rev": "ff009e179c1f7dc1d5690456e62bdc0ec41ba146",
+        "rev": "27bc68b65fc00c384f1a5f9070962530e2e82524",
         "type": "github"
       },
       "original": {
@@ -136,11 +117,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798532692,
-        "narHash": "sha256-4flHONfcBcF4b5V300a6t8CfPECIjpCAyP453mqHQtM=",
+        "lastModified": 1798619184,
+        "narHash": "sha256-yCZW20iOLfzna1MWfRxU5hzXlpTM6VPVw6kWXTcQMkw=",
         "owner": "nhooey",
         "repo": "agent-skills-nix",
-        "rev": "7bbf67216577ad1b1bff06c037c6d442c54d3e72",
+        "rev": "24584b7e83a5d8e4736b3285f3fee2a2817e056e",
         "type": "github"
       },
       "original": {
@@ -294,6 +275,38 @@
         "type": "github"
       }
     },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "norma": {
       "inputs": {
         "agent-harness-specs": "agent-harness-specs",
@@ -301,19 +314,17 @@
         "flake-parts": [
           "dev-flake-parts"
         ],
-        "nixpkgs": [
-          "dev-nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs_2",
         "systems": [
           "dev-systems"
         ]
       },
       "locked": {
-        "lastModified": 1798530732,
-        "narHash": "sha256-U9x90DGrl6m1LYxaNv8HhP6oQWwv/HuuixNN4weKiLM=",
+        "lastModified": 1798619936,
+        "narHash": "sha256-h6JTypt0+Lo71PHSAMNMMK2F7FIjIKRpC/Ihvoh+Lcs=",
         "owner": "nhooey",
         "repo": "norma",
-        "rev": "cce84f1d5fc9ba76239240a86ffe44fee13e11d7",
+        "rev": "3f87f5de262d2f3ebf9cf117ae7fc45de11d7c74",
         "type": "github"
       },
       "original": {
@@ -324,7 +335,6 @@
     },
     "root": {
       "inputs": {
-        "cc-safety-net": "cc-safety-net",
         "citena": "citena",
         "dev-agent-skills-nix": "dev-agent-skills-nix",
         "dev-flake-parts": "dev-flake-parts",

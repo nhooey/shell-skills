@@ -109,7 +109,7 @@ Retrieve the public key safely with `op item get <item-id> --fields "public key"
 
 Never work around a refused read: no `op read`, `op item get --reveal`, `op item get --format json`, `op document get`, `op run`, `op inject`, `gh auth token`, `gh auth status --show-token`, `security find-generic-password -w`, or copying values from another tool's config.
 Do not retry in a loop (each retry pops another user prompt).
-For Claude Code Safety Net rulebook enforcement and known gaps, see [../harness/claude-code.md](../harness/claude-code.md).
+For Claude Code `command-guard` enforcement and known gaps, see [../harness/claude-code.md](../harness/claude-code.md).
 
 [^alias-cache]: [caching.mdx line 34, v0.21.1](https://github.com/cachix/secretspec/blob/v0.21.1/docs/src/content/docs/concepts/providers/caching.mdx?plain=1#L34-L34), unchanged since v0.20.0
 

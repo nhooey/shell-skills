@@ -1,17 +1,16 @@
-"""Validate norma v1.0 check-fragments catalogs and command-guard fixtures.
+"""Validate norma v1.0 check-fragments catalogs, emitted configs, and wiring.
 
 Commands:
 
   check-fragments verify --catalog FILE --schema FILE --policy FILE
-                         --harness-specs DIR --fixtures FILE
+                         --harness-specs DIR --wiring-dir DIR
       Validate FILE against norma's Draft 2020-12 check-fragments JSON Schema,
-      resolve the catalog through `norma resolve` into a temporary workspace,
-      verify zero drift with `norma check`, check the emitted staged configs,
-      and evaluate every command-guard fixture through `norma run --stage pre-tool`.
-
-Every `command-guard` rule in the resolved stage must have at least one
-`blocked` fixture naming its `rule_id`, and every `allowed` fixture must pass
-with zero findings.
+      resolve the catalog through `norma resolve` into a temporary workspace
+      seeded with DIR, verify zero drift with `norma check`, validate the
+      emitted `.norma/stages/pre-tool/command-guard.yaml` and ShellCheck
+      artifacts, and confirm `norma audit-wiring` recognizes standalone
+      `external_enforcers` (`bin/command-guard`) when wired and fails closed
+      when unwired.
 
 Exit status: 0 when all checks pass, 1 when any check fails, 2 on bad usage.
 """
@@ -19,14 +18,19 @@ Exit status: 0 when all checks pass, 1 when any check fails, 2 on bad usage.
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 from typing import Any
+
+FORBIDDEN_REGEX_KEYS = frozenset(
+    ("regex", "regexp", "pattern", "regex_pattern", "match_regex")
+)
+VALID_GUARD_ACTIONS = frozenset(("deny", "warn", "allow"))
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,21 +40,15 @@ class CliArgs:
     schema: Path
     policy: Path
     harness_specs: Path
-    fixtures: Path
+    wiring_dir: Path
 
 
 @dataclass(frozen=True, slots=True)
-class Fixture:
-    command: str
-    expect: str
-    rule_id: str | None
-
-
-@dataclass(frozen=True, slots=True)
-class StageOutcome:
+class WiringAuditOutcome:
     exit_code: int
-    status: str
-    rule_ids: tuple[str, ...]
+    all_verified: bool
+    observed_wiring: dict[str, dict[str, str]]
+    parse_errors: tuple[str, ...]
     error: str | None = None
 
 
@@ -60,24 +58,25 @@ class StageOutcome:
 def parse_args(argv: tuple[str, ...] | list[str]) -> CliArgs:
     parser = argparse.ArgumentParser(
         prog="check-fragments",
-        description="Validate norma v1.0 check-fragments catalogs and command-guard fixtures.",
+        description="Validate norma v1.0 check-fragments catalogs, emitted configs, and wiring.",
         epilog=(
             "Example: check-fragments verify "
             "--catalog linters/shell-hygiene/check-fragments.yaml "
             "--schema check-fragments.schema.json "
             "--policy tests/fixtures/norma-policy.yaml "
             "--harness-specs ./agent-harness-specs "
-            "--fixtures tests/fixtures/command-guard-fixtures.json"
+            "--wiring-dir tests/fixtures/wiring"
         ),
     )
     commands = parser.add_subparsers(dest="command", metavar="COMMAND", required=True)
     verify = commands.add_parser(
         "verify",
-        help="validate schema, resolve staged configs, and run command-guard fixtures",
+        help="validate schema, resolve staged configs, and audit external-enforcer wiring",
         description=(
             "Validate a check-fragments catalog against norma's Draft 2020-12 "
-            "JSON Schema, run `norma resolve` and `norma check`, verify emitted "
-            "configs, and test command-guard fixtures via `norma run --stage pre-tool`."
+            "JSON Schema, run `norma resolve` and `norma check`, validate the "
+            "emitted command-guard.yaml and shellcheck artifacts, and verify "
+            "`norma audit-wiring` external_enforcers detection."
         ),
     )
     verify.add_argument(
@@ -99,10 +98,10 @@ def parse_args(argv: tuple[str, ...] | list[str]) -> CliArgs:
         help="path to agent-harness-specs registry",
     )
     verify.add_argument(
-        "--fixtures",
+        "--wiring-dir",
         required=True,
         type=Path,
-        help="path to command-guard fixtures JSON",
+        help="directory of fixture harness/git/CI configs for norma audit-wiring",
     )
     ns = parser.parse_args(argv)
     return CliArgs(
@@ -111,35 +110,8 @@ def parse_args(argv: tuple[str, ...] | list[str]) -> CliArgs:
         schema=ns.schema,
         policy=ns.policy,
         harness_specs=ns.harness_specs,
-        fixtures=ns.fixtures,
+        wiring_dir=ns.wiring_dir,
     )
-
-
-def parse_fixtures(raw: dict[str, Any]) -> tuple[Fixture, ...]:
-    """Decode immutable Fixture records from a parsed fixtures document."""
-    return tuple(
-        Fixture(
-            command=item["command"],
-            expect=item["expect"],
-            rule_id=item.get("rule_id"),
-        )
-        for item in raw.get("fixtures", ())
-    )
-
-
-def partition_fixtures(
-    fixtures: tuple[Fixture, ...],
-) -> tuple[tuple[Fixture, ...], tuple[Fixture, ...], tuple[Fixture, ...]]:
-    """Split fixtures into (blocked, allowed, unknown) immutable tuples."""
-    blocked = tuple(f for f in fixtures if f.expect == "blocked")
-    allowed = tuple(f for f in fixtures if f.expect == "allowed")
-    unknown = tuple(f for f in fixtures if f.expect not in ("blocked", "allowed"))
-    return (blocked, allowed, unknown)
-
-
-def combine_allowed_script(allowed: tuple[Fixture, ...]) -> str:
-    """Combine allowed fixture commands into one multi-statement shell script."""
-    return "\n".join(fixture.command for fixture in allowed)
 
 
 def extract_planned_guard_rules(check_plan: dict[str, Any]) -> tuple[str, ...]:
@@ -152,6 +124,106 @@ def extract_planned_guard_rules(check_plan: dict[str, Any]) -> tuple[str, ...]:
         .get("rules", ())
     )
     return tuple(sorted(str(rule) for rule in rules))
+
+
+def find_forbidden_regex_keys(node: Any, path: tuple[str, ...] = ()) -> tuple[str, ...]:
+    """Return paths of any forbidden regex-matching keys nested inside a YAML map."""
+    if isinstance(node, dict):
+        own = tuple(
+            ".".join(path + (str(k),))
+            for k in node
+            if str(k).lower() in FORBIDDEN_REGEX_KEYS
+        )
+        nested = tuple(
+            hit
+            for k, v in node.items()
+            for hit in find_forbidden_regex_keys(v, path + (str(k),))
+        )
+        return own + nested
+    if isinstance(node, list):
+        return tuple(
+            hit
+            for idx, item in enumerate(node)
+            for hit in find_forbidden_regex_keys(item, path + (str(idx),))
+        )
+    return ()
+
+
+def check_command_guard_doc(
+    doc: dict[str, Any],
+    planned_rules: tuple[str, ...],
+) -> tuple[str, ...]:
+    """Validate emitted command-guard.yaml structure and parity with check-plan."""
+    header_errors = (
+        (
+            f"command-guard.yaml schema_version must be '1.0', got {doc.get('schema_version')!r}",
+        )
+        if doc.get("schema_version") != "1.0"
+        else ()
+    ) + (
+        (f"command-guard.yaml parser must be 'shell_ast', got {doc.get('parser')!r}",)
+        if doc.get("parser") != "shell_ast"
+        else ()
+    )
+    regex_errors = tuple(
+        f"command-guard.yaml contains forbidden regex key at {hit}"
+        for hit in find_forbidden_regex_keys(doc)
+    )
+    raw_rules = doc.get("rules")
+    if not isinstance(raw_rules, list) or not raw_rules:
+        return (
+            header_errors
+            + regex_errors
+            + ("command-guard.yaml must declare a non-empty rules list",)
+        )
+
+    emitted_ids = tuple(
+        sorted(
+            str(rule.get("rule_id", "")) for rule in raw_rules if isinstance(rule, dict)
+        )
+    )
+    parity_errors = (
+        (
+            f"command-guard.yaml rule_ids {emitted_ids} do not match planned rules {planned_rules}",
+        )
+        if emitted_ids != planned_rules
+        else ()
+    )
+    rule_errors = tuple(
+        err
+        for idx, rule in enumerate(raw_rules)
+        for err in _validate_guard_rule(idx, rule)
+    )
+    return header_errors + regex_errors + parity_errors + rule_errors
+
+
+def _validate_guard_rule(idx: int, rule: Any) -> tuple[str, ...]:
+    if not isinstance(rule, dict):
+        return (f"command-guard.yaml rules[{idx}] must be a map",)
+    rule_id = str(rule.get("rule_id", f"rules[{idx}]"))
+    match_spec = rule.get("match")
+    commands = match_spec.get("commands") if isinstance(match_spec, dict) else None
+    deny_patterns = rule.get("deny_patterns")
+    has_matcher = (isinstance(commands, list) and bool(commands)) or (
+        isinstance(deny_patterns, list) and bool(deny_patterns)
+    )
+    return (
+        (
+            (f"{rule_id}: unsupported action {rule.get('action')!r}",)
+            if rule.get("action") not in VALID_GUARD_ACTIONS
+            else ()
+        )
+        + (
+            (f"{rule_id}: match must declare non-empty commands or deny_patterns",)
+            if not has_matcher
+            else ()
+        )
+        + (
+            (f"{rule_id}: missing non-empty message",)
+            if not isinstance(rule.get("message"), str) or not rule["message"].strip()
+            else ()
+        )
+    )
 
 
 def check_shellcheck_outputs(shellcheckrc: str, flags: str) -> tuple[str, ...]:
@@ -171,119 +243,112 @@ def check_shellcheck_outputs(shellcheckrc: str, flags: str) -> tuple[str, ...]:
     return rc_errors + flag_errors
 
 
-def parse_stage_outcome(exit_code: int, stdout: str, stderr: str) -> StageOutcome:
-    """Parse `norma run --format json` output into an immutable StageOutcome."""
+def check_effective_enforcement(
+    doc: dict[str, Any],
+    planned_rules: tuple[str, ...],
+) -> tuple[str, ...]:
+    """Verify effective-enforcement.json marks every planned command-guard rule verified."""
+    summary = doc.get("rule_summary")
+    if not isinstance(summary, dict):
+        return ("effective-enforcement.json missing rule_summary map",)
+    return tuple(
+        f"effective-enforcement.json rule {rule_id}: expected wiring_status='verified', "
+        f"got {summary.get(rule_id, {}).get('wiring_status')!r}"
+        for rule_id in planned_rules
+        if summary.get(rule_id, {}).get("wiring_status") != "verified"
+    )
+
+
+def parse_wiring_audit(exit_code: int, stdout: str, stderr: str) -> WiringAuditOutcome:
+    """Parse `norma audit-wiring --format json` output into an immutable outcome."""
     trimmed = stdout.strip()
     if not trimmed:
-        return StageOutcome(
+        return WiringAuditOutcome(
             exit_code=exit_code,
-            status="error",
-            rule_ids=(),
-            error=stderr.strip() or "empty stdout from norma run",
+            all_verified=False,
+            observed_wiring={},
+            parse_errors=(),
+            error=stderr.strip() or "empty stdout from norma audit-wiring",
         )
     try:
         payload = json.loads(trimmed)
     except json.JSONDecodeError as exc:
-        return StageOutcome(
+        return WiringAuditOutcome(
             exit_code=exit_code,
-            status="error",
-            rule_ids=(),
-            error=f"invalid JSON from norma run: {exc}",
+            all_verified=False,
+            observed_wiring={},
+            parse_errors=(),
+            error=f"invalid JSON from norma audit-wiring: {exc}",
         )
-    findings = payload.get("findings", ())
-    rule_ids = tuple(str(finding.get("rule_id", "")) for finding in findings)
-    return StageOutcome(
+    raw_wiring = payload.get("observed_wiring")
+    observed = (
+        {
+            str(target): {str(stage): str(status) for stage, status in stages.items()}
+            for target, stages in raw_wiring.items()
+            if isinstance(stages, dict)
+        }
+        if isinstance(raw_wiring, dict)
+        else {}
+    )
+    parse_errors = tuple(str(err) for err in payload.get("parse_errors", ()))
+    return WiringAuditOutcome(
         exit_code=exit_code,
-        status=str(payload.get("status", "unknown")),
-        rule_ids=rule_ids,
+        all_verified=bool(payload.get("all_verified")),
+        observed_wiring=observed,
+        parse_errors=parse_errors,
     )
 
 
-def uncovered_rules(
-    planned_rules: tuple[str, ...],
-    fixtures: tuple[Fixture, ...],
+def check_wired_audit(
+    outcome: WiringAuditOutcome,
+    expected_harnesses: tuple[str, ...],
 ) -> tuple[str, ...]:
-    """Return command-guard rule_ids with no `blocked` fixture."""
-    covered = frozenset(
-        fixture.rule_id
-        for fixture in fixtures
-        if fixture.expect == "blocked" and fixture.rule_id
-    )
-    return tuple(rule for rule in planned_rules if rule not in covered)
-
-
-def judge_fixture(fixture: Fixture, outcome: StageOutcome) -> str | None:
-    """Return a failure diagnostic for one fixture, or None when it passes."""
+    """Verify wired fixture audit marks all targets verified with zero parse errors."""
     if outcome.error is not None:
-        return f"[{fixture.command}] runner error: {outcome.error}"
-    match fixture.expect:
-        case "blocked":
-            if outcome.exit_code == 0 or outcome.status != "fail":
-                return (
-                    f"[{fixture.command}] expected blocked by {fixture.rule_id}, "
-                    f"got status={outcome.status} exit={outcome.exit_code}"
-                )
-            if fixture.rule_id not in outcome.rule_ids:
-                return (
-                    f"[{fixture.command}] expected rule_id {fixture.rule_id}, "
-                    f"got {outcome.rule_ids}"
-                )
-            return None
-        case "allowed":
-            if outcome.exit_code != 0 or outcome.status != "pass" or outcome.rule_ids:
-                return (
-                    f"[{fixture.command}] expected allowed, got "
-                    f"status={outcome.status} exit={outcome.exit_code} rules={outcome.rule_ids}"
-                )
-            return None
-        case _:
-            return f"[{fixture.command}] unknown expect: {fixture.expect}"
-
-
-def judge_allowed_batch(
-    allowed: tuple[Fixture, ...],
-    outcome: StageOutcome | None,
-) -> tuple[str, ...]:
-    """Judge the combined allowed-commands batch outcome."""
-    if not allowed:
-        return ()
-    if outcome is None:
-        return ("allowed fixtures batch was not executed",)
-    if outcome.error is not None:
-        return (f"allowed batch runner error: {outcome.error}",)
-    if outcome.exit_code != 0 or outcome.status != "pass" or outcome.rule_ids:
-        return (
-            f"allowed fixtures batch triggered unexpected findings: "
-            f"status={outcome.status} exit={outcome.exit_code} rules={outcome.rule_ids}",
+        return (f"wired audit-wiring error: {outcome.error}",)
+    base_errors = (
+        (
+            f"wired audit-wiring expected exit_code=0 and all_verified=true, "
+            f"got exit={outcome.exit_code} all_verified={outcome.all_verified}",
         )
-    return ()
+        if outcome.exit_code != 0 or not outcome.all_verified
+        else ()
+    ) + (
+        (f"wired audit-wiring reported parse_errors: {outcome.parse_errors}",)
+        if outcome.parse_errors
+        else ()
+    )
+    harness_errors = tuple(
+        f"wired audit-wiring expected {harness}/pre-tool='verified', "
+        f"got {outcome.observed_wiring.get(harness, {}).get('pre-tool')!r}"
+        for harness in expected_harnesses
+        if outcome.observed_wiring.get(harness, {}).get("pre-tool") != "verified"
+    )
+    return base_errors + harness_errors
 
 
-def collect_failures(
-    planned_rules: tuple[str, ...],
-    fixtures: tuple[Fixture, ...],
-    blocked_outcomes: tuple[StageOutcome, ...],
-    allowed_outcome: StageOutcome | None,
+def check_unwired_audit(
+    outcome: WiringAuditOutcome,
+    expected_harnesses: tuple[str, ...],
 ) -> tuple[str, ...]:
-    """Collect rule-coverage, blocked-fixture, and allowed-batch diagnostics."""
-    blocked, allowed, unknown = partition_fixtures(fixtures)
-    coverage_errors = tuple(
-        f"rule {rule_id} has no blocked fixture"
-        for rule_id in uncovered_rules(planned_rules, fixtures)
+    """Verify unwired repo fails closed with missing pre-tool status."""
+    if outcome.error is not None:
+        return (f"unwired audit-wiring error: {outcome.error}",)
+    base_errors = (
+        (
+            f"unwired audit-wiring must fail closed (exit=1, all_verified=false), "
+            f"got exit={outcome.exit_code} all_verified={outcome.all_verified}",
+        )
+        if outcome.exit_code != 1 or outcome.all_verified
+        else ()
     )
-    empty_error = ("no command-guard fixtures configured",) if not fixtures else ()
-    unknown_errors = tuple(
-        f"[{fixture.command}] unknown expect: {fixture.expect}" for fixture in unknown
+    harness_errors = tuple(
+        f"unwired audit-wiring expected {harness}/pre-tool='missing', "
+        f"got {outcome.observed_wiring.get(harness, {}).get('pre-tool')!r}"
+        for harness in expected_harnesses
+        if outcome.observed_wiring.get(harness, {}).get("pre-tool") != "missing"
     )
-    blocked_errors = tuple(
-        message
-        for fixture, outcome in zip(blocked, blocked_outcomes, strict=True)
-        if (message := judge_fixture(fixture, outcome)) is not None
-    )
-    allowed_errors = judge_allowed_batch(allowed, allowed_outcome)
-    return (
-        coverage_errors + empty_error + unknown_errors + blocked_errors + allowed_errors
-    )
+    return base_errors + harness_errors
 
 
 # Thin shell
@@ -312,19 +377,45 @@ def run_norma_command(argv: tuple[str, ...], label: str) -> str | None:
     )
 
 
-def run_command_fixture(repo_dir: Path, command: str) -> StageOutcome:
+def load_yaml_via_yq(path: Path) -> tuple[dict[str, Any] | None, str | None]:
+    res = subprocess.run(
+        ["yq", "-o=json", ".", str(path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if res.returncode != 0:
+        return (
+            None,
+            f"yq failed to parse {path.name}: {(res.stderr or res.stdout).strip()}",
+        )
+    try:
+        parsed = json.loads(res.stdout)
+    except json.JSONDecodeError as exc:
+        return (None, f"invalid JSON from yq for {path.name}: {exc}")
+    if not isinstance(parsed, dict):
+        return (None, f"{path.name} root must be a YAML map")
+    return (parsed, None)
+
+
+def run_wiring_audit(
+    repo_dir: Path,
+    policy: Path,
+    catalog: Path,
+    harness_specs: Path,
+) -> WiringAuditOutcome:
     res = subprocess.run(
         [
             "norma",
-            "run",
-            "--stage",
-            "pre-tool",
+            "audit-wiring",
             "--repo",
             str(repo_dir),
-            "--dir",
-            ".norma",
-            "--command",
-            command,
+            "--policy",
+            str(policy),
+            "--catalog",
+            str(catalog),
+            "--harness-specs",
+            str(harness_specs),
             "--format",
             "json",
         ],
@@ -332,7 +423,19 @@ def run_command_fixture(repo_dir: Path, command: str) -> StageOutcome:
         text=True,
         check=False,
     )
-    return parse_stage_outcome(res.returncode, res.stdout, res.stderr)
+    return parse_wiring_audit(res.returncode, res.stdout, res.stderr)
+
+
+def copy_writable_tree(src: Path, dst: Path) -> None:
+    """Copy fixture files from a possibly read-only Nix store tree into writable dst."""
+    for entry in src.rglob("*"):
+        rel = entry.relative_to(src)
+        target = dst / rel
+        if entry.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(entry, target)
 
 
 def verify_catalog(args: CliArgs) -> tuple[str, ...]:
@@ -340,16 +443,27 @@ def verify_catalog(args: CliArgs) -> tuple[str, ...]:
     if schema_error is not None:
         return (schema_error,)
 
-    fixtures = parse_fixtures(json.loads(args.fixtures.read_text(encoding="utf-8")))
-    blocked, allowed, _ = partition_fixtures(fixtures)
-    with tempfile.TemporaryDirectory() as tmpdir:
-        repo_dir = Path(tmpdir)
+    policy_doc, policy_error = load_yaml_via_yq(args.policy)
+    if policy_error is not None or policy_doc is None:
+        return (policy_error or "failed to parse policy",)
+    expected_harnesses = tuple(
+        str(h) for h in policy_doc.get("targets", {}).get("harnesses", ())
+    )
+
+    with (
+        tempfile.TemporaryDirectory() as wired_tmp,
+        tempfile.TemporaryDirectory() as unwired_tmp,
+    ):
+        wired_dir = Path(wired_tmp)
+        unwired_dir = Path(unwired_tmp)
+        copy_writable_tree(args.wiring_dir, wired_dir)
+
         resolve_error = run_norma_command(
             (
                 "norma",
                 "resolve",
                 "--repo",
-                str(repo_dir),
+                str(wired_dir),
                 "--policy",
                 str(args.policy),
                 "--catalog",
@@ -371,7 +485,7 @@ def verify_catalog(args: CliArgs) -> tuple[str, ...]:
                 "norma",
                 "check",
                 "--repo",
-                str(repo_dir),
+                str(wired_dir),
                 "--policy",
                 str(args.policy),
                 "--catalog",
@@ -388,44 +502,51 @@ def verify_catalog(args: CliArgs) -> tuple[str, ...]:
         if drift_error is not None:
             return (drift_error,)
 
-        plan_path = repo_dir / ".norma/check-plan.json"
-        shellcheck_rc = repo_dir / ".norma/stages/post-edit/.shellcheckrc"
-        shellcheck_flags = repo_dir / ".norma/stages/post-edit/shellcheck.flags"
-        guard_cfg = repo_dir / ".norma/stages/pre-tool/command-guard.yaml"
+        plan_path = wired_dir / ".norma/check-plan.json"
+        enforcement_path = wired_dir / ".norma/effective-enforcement.json"
+        shellcheck_rc = wired_dir / ".norma/stages/post-edit/.shellcheckrc"
+        shellcheck_flags = wired_dir / ".norma/stages/post-edit/shellcheck.flags"
+        guard_cfg = wired_dir / ".norma/stages/pre-tool/command-guard.yaml"
         missing = tuple(
-            f"missing resolved artifact: {path.relative_to(repo_dir)}"
-            for path in (plan_path, shellcheck_rc, shellcheck_flags, guard_cfg)
+            f"missing resolved artifact: {path.relative_to(wired_dir)}"
+            for path in (
+                plan_path,
+                enforcement_path,
+                shellcheck_rc,
+                shellcheck_flags,
+                guard_cfg,
+            )
             if not path.is_file()
         )
         if missing:
             return missing
 
+        check_plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        planned_rules = extract_planned_guard_rules(check_plan)
+        guard_doc, guard_parse_error = load_yaml_via_yq(guard_cfg)
+        guard_errors = (
+            (guard_parse_error,)
+            if guard_parse_error is not None or guard_doc is None
+            else check_command_guard_doc(guard_doc, planned_rules)
+        )
         shellcheck_errors = check_shellcheck_outputs(
             shellcheck_rc.read_text(encoding="utf-8"),
             shellcheck_flags.read_text(encoding="utf-8"),
         )
-        check_plan = json.loads(plan_path.read_text(encoding="utf-8"))
-        planned_rules = extract_planned_guard_rules(check_plan)
-
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            allowed_future = (
-                pool.submit(
-                    run_command_fixture, repo_dir, combine_allowed_script(allowed)
-                )
-                if allowed
-                else None
-            )
-            blocked_futures = tuple(
-                pool.submit(run_command_fixture, repo_dir, fixture.command)
-                for fixture in blocked
-            )
-            blocked_outcomes = tuple(future.result() for future in blocked_futures)
-            allowed_outcome = (
-                allowed_future.result() if allowed_future is not None else None
-            )
-
-        return shellcheck_errors + collect_failures(
-            planned_rules, fixtures, blocked_outcomes, allowed_outcome
+        enforcement_doc = json.loads(enforcement_path.read_text(encoding="utf-8"))
+        enforcement_errors = check_effective_enforcement(enforcement_doc, planned_rules)
+        wired_audit = run_wiring_audit(
+            wired_dir, args.policy, args.catalog, args.harness_specs
+        )
+        unwired_audit = run_wiring_audit(
+            unwired_dir, args.policy, args.catalog, args.harness_specs
+        )
+        return (
+            guard_errors
+            + shellcheck_errors
+            + enforcement_errors
+            + check_wired_audit(wired_audit, expected_harnesses)
+            + check_unwired_audit(unwired_audit, expected_harnesses)
         )
 
 
@@ -440,11 +561,8 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
-    fixture_count = len(
-        parse_fixtures(json.loads(args.fixtures.read_text(encoding="utf-8")))
-    )
     print(
-        f"check-fragments: schema, resolve, check, and {fixture_count} fixtures passed"
+        "check-fragments: schema, resolve, check, command-guard.yaml, and audit-wiring passed"
     )
     return 0
 

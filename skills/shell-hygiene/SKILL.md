@@ -37,7 +37,7 @@ Load the reference for the operation you are about to run.
 
 ## Harness and optional scaffolding
 
-- Claude Code hooks, Safety Net rulebooks, deny rules, and preferences injection: [harness/claude-code.md](harness/claude-code.md)
+- Claude Code hooks, `command-guard` enforcement, deny rules, and preferences injection: [harness/claude-code.md](harness/claude-code.md)
 - Optional worked comparison tables and step-by-step guardrails for smaller or earlier-era models: [model-tiers/standard.md](model-tiers/standard.md)
 
 ## Related skills

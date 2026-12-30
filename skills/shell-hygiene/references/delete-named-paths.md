@@ -21,4 +21,4 @@ Note: `rm`, `mv`, `cp`, `du`, and `mktemp` stay short on macOS BSD builds; use `
 
 Related peer skills: `git-hygiene-and-workflows` (git deletions) and `macos-maintenance` (`/usr/bin/trash` for ad-hoc macOS deletes outside repository code).
 For worked comparison tables, see [../model-tiers/standard.md](../model-tiers/standard.md).
-For Claude Code Safety Net enforcement, see [../harness/claude-code.md](../harness/claude-code.md).
+For Claude Code `command-guard` enforcement, see [../harness/claude-code.md](../harness/claude-code.md).

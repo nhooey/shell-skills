@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "pre_tool_use": [
+      {
+        "command": "bin/command-guard --config .norma/stages/pre-tool/command-guard.yaml"
+      }
+    ],
+    "post_tool_use": [
+      {
+        "command": "norma run --stage post-edit --harness antigravity-cli"
+      }
+    ]
+  }
+}

@@ -18,4 +18,4 @@ _Write the change you mean as a symbolic mode, `ug+rw`, never as a number._
 
 For recursive changes and permissions outside the project, see [no-machine-wide-changes.md](no-machine-wide-changes.md).
 For octal-to-symbolic translation tables, see [../model-tiers/standard.md](../model-tiers/standard.md).
-For Claude Code Safety Net enforcement, see [../harness/claude-code.md](../harness/claude-code.md).
+For Claude Code `command-guard` enforcement, see [../harness/claude-code.md](../harness/claude-code.md).
