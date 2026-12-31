@@ -52,7 +52,7 @@ Package outputs:
 
 ```bash
 nix develop      # enter the dev shell; run `menu` to list commands
-nix fmt          # nixfmt over *.nix, ruff over *.py, yamlfmt over *.yaml / *.yml, sentence-per-line over *.md
+nix fmt          # nixfmt over *.nix, shfmt over *.sh, yamlfmt over *.yaml / *.yml, sentence-per-line over *.md
 citena verify --project citena --full-audit --public-only  # verify upstream citations and offline snapshots
-nix flake check  # treefmt, skill package builds, passthru contract, skill checks, citena-verify, norma-check-fragments, and unit tests
+nix flake check  # treefmt, skill package builds, passthru contract, skill checks, citena-verify, and norma-check-fragments
 ```

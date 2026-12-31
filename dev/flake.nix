@@ -4,8 +4,8 @@
   inputs = {
     # Named with a `dev-` prefix so `flake-parts` `partitions` (`inputs //
     # extraInputs`) does not shadow the root flake's `nixpkgs`, `flake-parts`,
-    # `systems`, or `agent-skills-nix` inside the `dev` partition, while still
-    # deduplicating those transitive inputs within `dev/flake.lock`.
+    # or `systems` inside the `dev` partition, while still deduplicating those
+    # transitive inputs within `dev/flake.lock`.
     dev-nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     dev-flake-parts = {
@@ -25,15 +25,6 @@
       };
     };
 
-    dev-agent-skills-nix = {
-      url = "github:nhooey/agent-skills-nix";
-      inputs = {
-        flake-parts.follows = "dev-flake-parts";
-        nixpkgs.follows = "dev-nixpkgs";
-        systems.follows = "dev-systems";
-      };
-    };
-
     devshell = {
       url = "github:numtide/devshell";
       inputs.nixpkgs.follows = "dev-nixpkgs";
@@ -42,7 +33,11 @@
     document-skills = {
       url = "github:nhooey/document-skills";
       inputs = {
-        agent-skills-nix.follows = "dev-agent-skills-nix";
+        agent-skills-nix.inputs = {
+          flake-parts.follows = "dev-flake-parts";
+          nixpkgs.follows = "dev-nixpkgs";
+          systems.follows = "dev-systems";
+        };
         flake-parts.follows = "dev-flake-parts";
         nixpkgs.follows = "dev-nixpkgs";
         systems.follows = "dev-systems";

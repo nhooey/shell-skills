@@ -29,6 +29,32 @@
         "type": "github"
       }
     },
+    "agent-skills-nix": {
+      "inputs": {
+        "flake-parts": [
+          "dev-flake-parts"
+        ],
+        "nixpkgs": [
+          "dev-nixpkgs"
+        ],
+        "systems": [
+          "dev-systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798650427,
+        "narHash": "sha256-IaAnkNEaRhOt/l/vg8j9A1rfp2/+YgpMphpvtK0nZSU=",
+        "owner": "nhooey",
+        "repo": "agent-skills-nix",
+        "rev": "9bf9f160acd9707f6402dcd8cff0763e6a466bad",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "agent-skills-nix",
+        "type": "github"
+      }
+    },
     "citena": {
       "inputs": {
         "clj-nix": "clj-nix",
@@ -101,32 +127,6 @@
       "original": {
         "owner": "jlesquembre",
         "repo": "clj-nix",
-        "type": "github"
-      }
-    },
-    "dev-agent-skills-nix": {
-      "inputs": {
-        "flake-parts": [
-          "dev-flake-parts"
-        ],
-        "nixpkgs": [
-          "dev-nixpkgs"
-        ],
-        "systems": [
-          "dev-systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798650427,
-        "narHash": "sha256-IaAnkNEaRhOt/l/vg8j9A1rfp2/+YgpMphpvtK0nZSU=",
-        "owner": "nhooey",
-        "repo": "agent-skills-nix",
-        "rev": "9bf9f160acd9707f6402dcd8cff0763e6a466bad",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "agent-skills-nix",
         "type": "github"
       }
     },
@@ -203,9 +203,7 @@
     },
     "document-skills": {
       "inputs": {
-        "agent-skills-nix": [
-          "dev-agent-skills-nix"
-        ],
+        "agent-skills-nix": "agent-skills-nix",
         "flake-parts": [
           "dev-flake-parts"
         ],
@@ -336,7 +334,6 @@
     "root": {
       "inputs": {
         "citena": "citena",
-        "dev-agent-skills-nix": "dev-agent-skills-nix",
         "dev-flake-parts": "dev-flake-parts",
         "dev-nixpkgs": "dev-nixpkgs",
         "dev-systems": "dev-systems",
