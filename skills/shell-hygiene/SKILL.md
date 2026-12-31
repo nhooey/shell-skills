@@ -40,6 +40,11 @@ Load the reference for the operation you are about to run.
 - Claude Code hooks, `command-guard` enforcement, deny rules, and preferences injection: [harness/claude-code.md](harness/claude-code.md)
 - Optional worked comparison tables and step-by-step guardrails for smaller or earlier-era models: [model-tiers/standard.md](model-tiers/standard.md)
 
+## Preferences
+
+Read `shell-hygiene.preferences.md` beside this skill's folder, then `.agents/skills/shell-hygiene.preferences.md` in the project, if either exists.
+A project's file overrides the user's, and the user's overrides [preferences.defaults.md](preferences.defaults.md).
+
 ## Related skills
 
 When one of these applies and appears in your skill listing, load it without asking.

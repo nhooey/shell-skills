@@ -25,18 +25,17 @@
       normaSchemas = inputs.norma.packages.${system}.schemas;
       harnessSpecs = inputs.norma.inputs.agent-harness-specs.packages.${system}.registry;
 
-      # scripts/check_fragments.py with norma, yq-go, and check-jsonschema on PATH.
+      # scripts/check-fragments.sh with norma, check-jsonschema, coreutils, and
+      # jq on PATH.
       checkFragments = pkgs.writeShellApplication {
         name = "check-fragments";
         runtimeInputs = [
           norma
           pkgs.check-jsonschema
-          pkgs.python3
-          pkgs.yq-go
+          pkgs.coreutils
+          pkgs.jq
         ];
-        text = ''
-          exec python3 ${../scripts/check_fragments.py} "$@"
-        '';
+        text = builtins.readFile ../scripts/check-fragments.sh;
       };
 
       singlePassthru = singleSkill.passthru or { };
@@ -66,8 +65,7 @@
     {
       # Offline Citena citation verification, norma v1.0 check-fragments
       # validation and external-enforcer wiring audit, passthru contract
-      # checks, skill package builds, mechanical skill checks, and Python unit
-      # tests.
+      # checks, skill package builds, and mechanical skill checks.
       checks = removeAttrs self.packages.${system} [ "default" ] // {
         check-fragments-passthru =
           assert lib.all lib.id passthruChecks;
@@ -103,17 +101,10 @@
           touch "$out"
         '';
 
-        python-tests =
-          pkgs.runCommand "python-tests"
-            {
-              nativeBuildInputs = [ pkgs.python3 ];
-            }
-            ''
-              cp -r ${../scripts} scripts
-              cp -r ${../tests} tests
-              python3 -I -m unittest discover -s tests -p 'test_*.py'
-              touch "$out"
-            '';
+        skill-budget = inputs.agent-skills-nix.lib.mkBudgetCheck {
+          inherit pkgs;
+          skills = [ allSkills ];
+        };
 
         skill-lock = inputs.agent-skills-nix.lib.mkSkillLockCheck {
           inherit pkgs;
@@ -129,6 +120,7 @@
             ../citena/citations.yaml
             ../citena/sources.yaml
             ../linters
+            ../scripts
             ../skills
           ];
         };
@@ -169,7 +161,7 @@
           {
             category = "dev";
             name = "fmt";
-            help = "format Nix, Python, Markdown, and YAML files";
+            help = "format Nix, Shell, Markdown, and YAML files";
             command = "nix fmt";
           }
 
@@ -197,7 +189,7 @@
         ];
       };
 
-      # `nix fmt` runs nixfmt over `.nix`, ruff over `.py`, yamlfmt over
+      # `nix fmt` runs nixfmt over `.nix`, shfmt over `.sh`, yamlfmt over
       # `.yaml` / `.yml`, and markdown-sentence-per-line over `.md`; the
       # module also surfaces a `checks.${system}.treefmt` so `nix flake
       # check` fails on any unformatted file. Vendored upstream snapshots
@@ -208,7 +200,7 @@
         settings.global.excludes = [ "citena/snapshots/**" ];
         programs = {
           nixfmt.enable = true;
-          ruff-format.enable = true;
+          shfmt.enable = true;
           yamlfmt.enable = true;
         };
         settings.formatter.markdown-sentence-per-line = {

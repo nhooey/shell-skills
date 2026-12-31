@@ -79,6 +79,38 @@ checks:
           - "start"
           - "stop"
       message: "Changes services for every session; run the service in the foreground for the task."
+  - rule_id: "shell-hygiene.guard.cargo-install"
+    tool: "command-guard"
+    modality: "deterministic"
+    kind: "command_guard"
+    determinism: "deterministic"
+    sandbox_safe: true
+    cost_class: "instant"
+    scope: "file"
+    autofix: "none"
+    canonical_tools:
+      - "tool.shell"
+    tags:
+      - "shell"
+      - "safety"
+      - "scope"
+    default_placement:
+      stages:
+        - "pre-tool"
+      mode: "error"
+      on_capability_gap: "fail"
+    description: "Block global cargo install invocations."
+    traces_to:
+      - "shell-hygiene/no-machine-wide-changes"
+    fragment:
+      parser: "shell_ast"
+      action: "deny"
+      match:
+        commands:
+          - "cargo"
+        subcommands:
+          - "install"
+      message: "Installs Cargo binaries globally into `~/.cargo/bin`; use the project dev shell or `nix shell`, or ask the user."
   - rule_id: "shell-hygiene.guard.chmod-chown-recursive"
     tool: "command-guard"
     modality: "deterministic"
@@ -705,6 +737,39 @@ checks:
         flags_any:
           - "--raw"
       message: "Prints a 1Password session token into the session; let SecretSpec talk to 1Password."
+  - rule_id: "shell-hygiene.guard.pip-install"
+    tool: "command-guard"
+    modality: "deterministic"
+    kind: "command_guard"
+    determinism: "deterministic"
+    sandbox_safe: true
+    cost_class: "instant"
+    scope: "file"
+    autofix: "none"
+    canonical_tools:
+      - "tool.shell"
+    tags:
+      - "shell"
+      - "safety"
+      - "scope"
+    default_placement:
+      stages:
+        - "pre-tool"
+      mode: "error"
+      on_capability_gap: "fail"
+    description: "Block global pip and pip3 install invocations."
+    traces_to:
+      - "shell-hygiene/no-machine-wide-changes"
+    fragment:
+      parser: "shell_ast"
+      action: "deny"
+      match:
+        commands:
+          - "pip"
+          - "pip3"
+        subcommands:
+          - "install"
+      message: "Changes Python packages outside a managed environment; use the project dev shell, `uv`, or ask the user."
   - rule_id: "shell-hygiene.guard.pkill-killall"
     tool: "command-guard"
     modality: "deterministic"

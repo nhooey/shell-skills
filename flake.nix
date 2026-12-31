@@ -79,7 +79,10 @@
       partitions.dev = {
         extraInputsFlake = ./dev;
         module = {
-          imports = [ ./dev/flake-module.nix ];
+          imports = [
+            ./dev/flake-module.nix
+            inputs.agent-skills-nix.flakeModules.skillChecks
+          ];
         };
       };
 
